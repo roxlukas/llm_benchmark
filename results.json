@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-25T10:47:18Z",
+ "generated_at": "2026-11-30T12:51:58Z",
  "evaluator": "anthropic/claude-haiku-5-5",
  "dimensions": [
   "accuracy",
@@ -7629,9 +7629,9 @@
    "size_estimated": true,
    "installed": false,
    "min_memory_gb": null,
-   "overall": 4.351,
-   "rated": 115,
-   "failed": 14,
+   "overall": 4.317,
+   "rated": 128,
+   "failed": 1,
    "categories": {
     "AI": {
      "avg": 4.0,
@@ -7650,12 +7650,12 @@
      "n": 1
     },
     "Education": {
-     "avg": 4.1,
-     "n": 2
+     "avg": 3.8,
+     "n": 3
     },
     "Factography": {
-     "avg": 2.6,
-     "n": 1
+     "avg": 2.2,
+     "n": 2
     },
     "HR": {
      "avg": 4.2,
@@ -7682,12 +7682,12 @@
      "n": 1
     },
     "Polski": {
-     "avg": 4.333,
-     "n": 21
+     "avg": 4.339,
+     "n": 23
     },
     "Programming": {
-     "avg": 4.252,
-     "n": 23
+     "avg": 4.256,
+     "n": 32
     },
     "RAG": {
      "avg": 4.3,
@@ -7715,13 +7715,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 4.443,
-    "completeness": 4.417,
-    "clarity": 4.617,
-    "domain_expertise": 4.07,
-    "helpfulness": 4.2
+    "accuracy": 4.367,
+    "completeness": 4.398,
+    "clarity": 4.555,
+    "domain_expertise": 4.094,
+    "helpfulness": 4.164
    },
-   "tokens_per_second": 89.3
+   "tokens_per_second": 89.7
   },
   {
    "name": "qwen2.5-coder:1.5b-base",
@@ -9410,6 +9410,110 @@
     "helpfulness": 3.972
    },
    "tokens_per_second": 95.0
+  },
+  {
+   "name": "qwen3.8-flash-next-q2_0",
+   "family": null,
+   "params_b": null,
+   "quantization": null,
+   "context_length": null,
+   "size_bytes": null,
+   "size_estimated": true,
+   "installed": false,
+   "min_memory_gb": null,
+   "overall": 3.926,
+   "rated": 129,
+   "failed": 0,
+   "categories": {
+    "AI": {
+     "avg": 4.4,
+     "n": 1
+    },
+    "Classification - Few shot": {
+     "avg": 4.72,
+     "n": 10
+    },
+    "Classification - Zero shot": {
+     "avg": 4.68,
+     "n": 10
+    },
+    "Creative": {
+     "avg": 4.4,
+     "n": 1
+    },
+    "Education": {
+     "avg": 3.6,
+     "n": 3
+    },
+    "Factography": {
+     "avg": 1.2,
+     "n": 2
+    },
+    "HR": {
+     "avg": 3.2,
+     "n": 2
+    },
+    "Health": {
+     "avg": 4.0,
+     "n": 1
+    },
+    "LLM": {
+     "avg": 4.3,
+     "n": 2
+    },
+    "Linux": {
+     "avg": 3.4,
+     "n": 1
+    },
+    "Logic": {
+     "avg": 3.2,
+     "n": 1
+    },
+    "Philosophy": {
+     "avg": 4.4,
+     "n": 1
+    },
+    "Polski": {
+     "avg": 3.513,
+     "n": 23
+    },
+    "Programming": {
+     "avg": 3.873,
+     "n": 33
+    },
+    "RAG": {
+     "avg": 4.3,
+     "n": 2
+    },
+    "Reasoning": {
+     "avg": 4.6,
+     "n": 1
+    },
+    "Role prompting": {
+     "avg": 3.333,
+     "n": 6
+    },
+    "Structured output": {
+     "avg": 4.382,
+     "n": 11
+    },
+    "Telco": {
+     "avg": 4.125,
+     "n": 8
+    },
+    "Terminal": {
+     "avg": 3.74,
+     "n": 10
+    }
+   },
+   "dimensions": {
+    "accuracy": 3.899,
+    "completeness": 4.116,
+    "clarity": 4.24,
+    "domain_expertise": 3.659,
+    "helpfulness": 3.721
+   },
+   "tokens_per_second": 64.4
   },
   {
    "name": "qwen3.8:27b",
