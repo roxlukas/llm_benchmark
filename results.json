@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T12:53:40Z",
+ "generated_at": "2026-12-01T10:30:12Z",
  "evaluator": "anthropic/claude-haiku-5-5",
  "dimensions": [
   "accuracy",
@@ -3914,6 +3914,110 @@
     "helpfulness": 2.578
    },
    "tokens_per_second": 73.6
+  },
+  {
+   "name": "hf.co/speakleash/Bielik-11B-v3.2-Instruct-GGUF:Q6_K",
+   "family": "llama",
+   "params_b": 11.2,
+   "quantization": "Q6_K",
+   "context_length": 32768,
+   "size_bytes": 9164038513,
+   "size_estimated": false,
+   "installed": true,
+   "min_memory_gb": 10.7,
+   "overall": 3.211,
+   "rated": 125,
+   "failed": 4,
+   "categories": {
+    "AI": {
+     "avg": 3.6,
+     "n": 1
+    },
+    "Classification - Few shot": {
+     "avg": 4.24,
+     "n": 10
+    },
+    "Classification - Zero shot": {
+     "avg": 4.38,
+     "n": 10
+    },
+    "Creative": {
+     "avg": 3.8,
+     "n": 1
+    },
+    "Education": {
+     "avg": 3.067,
+     "n": 3
+    },
+    "Factography": {
+     "avg": 1.6,
+     "n": 1
+    },
+    "HR": {
+     "avg": 3.1,
+     "n": 2
+    },
+    "Health": {
+     "avg": 3.4,
+     "n": 1
+    },
+    "LLM": {
+     "avg": 3.6,
+     "n": 2
+    },
+    "Linux": {
+     "avg": 2.4,
+     "n": 1
+    },
+    "Logic": {
+     "avg": 1.6,
+     "n": 1
+    },
+    "Philosophy": {
+     "avg": 4.4,
+     "n": 1
+    },
+    "Polski": {
+     "avg": 3.652,
+     "n": 23
+    },
+    "Programming": {
+     "avg": 2.387,
+     "n": 31
+    },
+    "RAG": {
+     "avg": 2.7,
+     "n": 2
+    },
+    "Reasoning": {
+     "avg": 1.8,
+     "n": 1
+    },
+    "Role prompting": {
+     "avg": 3.267,
+     "n": 6
+    },
+    "Structured output": {
+     "avg": 4.073,
+     "n": 11
+    },
+    "Telco": {
+     "avg": 3.15,
+     "n": 8
+    },
+    "Terminal": {
+     "avg": 1.889,
+     "n": 9
+    }
+   },
+   "dimensions": {
+    "accuracy": 3.104,
+    "completeness": 3.216,
+    "clarity": 4.152,
+    "domain_expertise": 2.8,
+    "helpfulness": 2.8
+   },
+   "tokens_per_second": 70.8
   },
   {
    "name": "hf.co/speakleash/Bielik-4.5B-v3.0-Instruct-GGUF:Q8_0",
@@ -10543,7 +10647,7 @@
    "context_length": 32768,
    "size_bytes": 9164032991,
    "size_estimated": false,
-   "installed": true,
+   "installed": false,
    "min_memory_gb": 10.7,
    "overall": 3.143,
    "rated": 129,
