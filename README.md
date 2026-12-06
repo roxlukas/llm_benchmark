@@ -66,6 +66,8 @@ python gemini_evaluate.py
 python export_json.py
 ```
 
+`export_json.py` dla modeli uruchamianych u dostawcy przez API (nazwa `dostawca/model` bez tagu Ollamy, np. `z-ai/glm-5.3-flash`) pobiera liczbę parametrów, format i rozmiar wag z Hugging Face: repozytorium wskazuje `hugging_face_id` z listy modeli OpenRouter. Bez sieci eksport działa dalej, a te modele zostają bez rozmiaru. W JSON takie modele mają `"api": true` i `"hf_repo"`.
+
 Parametry bazy pochodzą z `.env`. Flagi `--host`, `--port`, `--user`, `--password`, `--database` nadal działają i nadpisują `.env` (np. `--database llm_benchmark_mistral_telco`).
 
 ### Wizualizacja (PHP)

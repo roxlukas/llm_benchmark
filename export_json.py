@@ -2,6 +2,8 @@
 
 Scores come from one judge (evaluation_results.evaluator). Model sizes come from Ollama /api/tags;
 models no longer installed get an estimate from model_metadata (parameters x quantization bits).
+Open-weight models run at an API provider (named provider/model, e.g. z-ai/glm-5.3-flash) get
+parameters, weight format and weight size from Hugging Face, found via OpenRouter's hugging_face_id.
 """
 import argparse
 import json
@@ -23,6 +25,12 @@ QUANT_BITS = {
 }
 KV_OVERHEAD_GB = 1.5  # runtime buffers + a modest KV cache at default context
 
+# provider/model without an Ollama tag (':...'): run at an API provider, not in our Ollama.
+# Ollama names always carry a tag (qwen3.8:27b, hf.co/org/repo:Q6_K, alibayram/smollm3:latest).
+API_MODEL = re.compile(r'^[^/:\s]+/[^:\s]+$')
+OPENROUTER_MODELS = 'https://openrouter.ai/api/v1/models'
+HF_MODEL_API = 'https://huggingface.co/api/models/'
+
 
 def parse_params_b(text):
     """'20.9B' / '751M' / '7B' -> billions of parameters, or None."""
@@ -40,6 +48,79 @@ def estimate_size_bytes(params_b, quant):
         return None
     bits = QUANT_BITS.get((quant or '').upper(), 4.9)
     return int(params_b * 1e9 * bits / 8)
+
+
+def is_api_model(name):
+    return bool(API_MODEL.match(name))
+
+
+def openrouter_hf_ids(timeout=15):
+    """OpenRouter model id and canonical slug -> Hugging Face repo id (only open-weight models have one)."""
+    resp = requests.get(OPENROUTER_MODELS, timeout=timeout)
+    resp.raise_for_status()
+    ids = {}
+    for m in resp.json().get('data', []):
+        hf = m.get('hugging_face_id')
+        if not hf:
+            continue
+        for key in (m.get('id'), m.get('canonical_slug')):
+            if key:
+                ids.setdefault(key, hf)
+    return ids
+
+
+def parse_hf_weights(info):
+    """Hugging Face /api/models/<repo> answer -> params_b, size_bytes, quantization, family.
+
+    size_bytes is the sum of the top-level *.safetensors files: the published weights as the provider
+    would load them (subfolders such as original/ hold duplicate copies and are skipped)."""
+    files = [s for s in info.get('siblings') or []
+             if s.get('rfilename', '').endswith('.safetensors') and '/' not in s['rfilename']]
+    size_bytes = sum(s.get('size') or 0 for s in files) or None
+    st = info.get('safetensors') or {}
+    params = st.get('total')
+    config = info.get('config') or {}
+    quant = ((config.get('quantization_config') or {}).get('quant_method') or '').upper() or None
+    if not quant and st.get('parameters'):
+        quant = max(st['parameters'].items(), key=lambda kv: kv[1])[0]  # dominant dtype, e.g. BF16
+    return {
+        'params_b': params / 1e9 if params else None,
+        'size_bytes': size_bytes,
+        'quantization': quant,
+        'family': config.get('model_type'),
+    }
+
+
+def hf_weights(repo, timeout=15):
+    resp = requests.get(HF_MODEL_API + repo, timeout=timeout,
+                        params={'blobs': 'true', 'expand[]': ['safetensors', 'config', 'siblings']})
+    resp.raise_for_status()
+    return parse_hf_weights(resp.json())
+
+
+def api_model_weights(names):
+    """name -> (hf_repo, weights) for API models whose open weights are on Hugging Face.
+
+    Network errors only leave the sizes empty; the export itself never fails because of them."""
+    names = [n for n in names if is_api_model(n)]
+    if not names:
+        return {}
+    try:
+        hf_ids = openrouter_hf_ids()
+    except (requests.exceptions.RequestException, ValueError) as e:
+        print(f'OpenRouter not reachable ({e}); API models keep sizes from model_metadata')
+        return {}
+    out = {}
+    for name in names:
+        repo = hf_ids.get(name)
+        if not repo:
+            print(f'{name}: no Hugging Face id on OpenRouter (closed weights?)')
+            continue
+        try:
+            out[name] = (repo, hf_weights(repo))
+        except (requests.exceptions.RequestException, ValueError) as e:
+            print(f'{name}: Hugging Face {repo} not readable ({e})')
+    return out
 
 
 def median(values):
@@ -99,6 +180,8 @@ def main():
             if r[f'{d}_score'] is not None:
                 m['dim'][d].append(r[f'{d}_score'])
 
+    api_weights = api_model_weights([n for n, m in per_model.items() if m['scores'] and n not in installed])
+
     models = []
     for name, m in sorted(per_model.items()):
         if not m['scores']:
@@ -108,13 +191,23 @@ def main():
         details = (tag or {}).get('details', {})
         params_b = parse_params_b(details.get('parameter_size')) or parse_params_b(meta.get('parameters'))
         quant = details.get('quantization_level') or meta.get('quantization')
+        family = details.get('family') or meta.get('architecture')
+        hf_repo, hf = api_weights.get(name, (None, {}))
         if tag:
             size_bytes, estimated = tag['size'], False
+        elif hf.get('size_bytes'):
+            # Real size of the published weights; parameters and format from the same repo
+            params_b = hf['params_b'] or params_b
+            quant = hf['quantization'] or quant
+            family = hf['family'] or family
+            size_bytes, estimated = hf['size_bytes'], False
         else:
             size_bytes, estimated = estimate_size_bytes(params_b, quant), True
         models.append({
             'name': name,
-            'family': details.get('family') or meta.get('architecture'),
+            'api': is_api_model(name) and not tag,
+            'hf_repo': hf_repo,
+            'family': family,
             'params_b': round(params_b, 2) if params_b else None,
             'quantization': quant,
             'context_length': details.get('context_length') or meta.get('context_length'),
