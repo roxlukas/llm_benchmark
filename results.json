@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T10:30:12Z",
+ "generated_at": "2026-12-06T00:11:20Z",
  "evaluator": "anthropic/claude-haiku-5-5",
  "dimensions": [
   "accuracy",
@@ -10330,6 +10330,110 @@
     "helpfulness": 3.477
    },
    "tokens_per_second": 55.8
+  },
+  {
+   "name": "qwen4-35b-a3b-ud-iq4_xs",
+   "family": "qwen4exp",
+   "params_b": 56.4,
+   "quantization": "IQ4_XS",
+   "context_length": 1048576,
+   "size_bytes": 32025533952,
+   "size_estimated": false,
+   "installed": false,
+   "min_memory_gb": 33.5,
+   "overall": 4.217,
+   "rated": 127,
+   "failed": 2,
+   "categories": {
+    "AI": {
+     "avg": 4.0,
+     "n": 1
+    },
+    "Classification - Few shot": {
+     "avg": 4.54,
+     "n": 10
+    },
+    "Classification - Zero shot": {
+     "avg": 4.76,
+     "n": 10
+    },
+    "Creative": {
+     "avg": 4.0,
+     "n": 1
+    },
+    "Education": {
+     "avg": 4.333,
+     "n": 3
+    },
+    "Factography": {
+     "avg": 2.0,
+     "n": 2
+    },
+    "HR": {
+     "avg": 4.0,
+     "n": 2
+    },
+    "Health": {
+     "avg": 4.2,
+     "n": 1
+    },
+    "LLM": {
+     "avg": 4.6,
+     "n": 2
+    },
+    "Linux": {
+     "avg": 4.0,
+     "n": 1
+    },
+    "Logic": {
+     "avg": 3.0,
+     "n": 1
+    },
+    "Philosophy": {
+     "avg": 5.0,
+     "n": 1
+    },
+    "Polski": {
+     "avg": 4.052,
+     "n": 23
+    },
+    "Programming": {
+     "avg": 4.142,
+     "n": 31
+    },
+    "RAG": {
+     "avg": 4.3,
+     "n": 2
+    },
+    "Reasoning": {
+     "avg": 4.8,
+     "n": 1
+    },
+    "Role prompting": {
+     "avg": 3.633,
+     "n": 6
+    },
+    "Structured output": {
+     "avg": 4.564,
+     "n": 11
+    },
+    "Telco": {
+     "avg": 4.35,
+     "n": 8
+    },
+    "Terminal": {
+     "avg": 4.24,
+     "n": 10
+    }
+   },
+   "dimensions": {
+    "accuracy": 3.992,
+    "completeness": 4.559,
+    "clarity": 4.291,
+    "domain_expertise": 4.142,
+    "helpfulness": 4.102
+   },
+   "tokens_per_second": 94.4
   },
   {
    "name": "smollm:latest",
