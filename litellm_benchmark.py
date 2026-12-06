@@ -45,9 +45,18 @@ class LiteLLMBenchmark(LLMBenchmark):
         try:
             response = requests.get(f'{self.base_url}/models', headers=self.headers, timeout=30)
             response.raise_for_status()
-            available = {m['id'] for m in response.json().get('data', [])}
+            served = response.json().get('data', [])
+            available = {m['id'] for m in served}
         except (requests.exceptions.RequestException, ValueError) as e:
             print(f'Could not list LiteLLM models: {e}')
+            return []
+        if len(served) == 1 and served[0].get('owned_by') == 'llamacpp':
+            # A single-model llama-server answers whatever "model" says and lists only the GGUF
+            # path: store results under the name asked for instead of that path
+            if len(requested_models) == 1:
+                print(f"llama-server serves {served[0]['id']}; storing results as '{requested_models[0]}'")
+                return requested_models
+            print('A single-model llama-server can only be benchmarked one model name at a time')
             return []
         valid = [m for m in requested_models if m in available]
         for m in requested_models:
