@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T20:03:59Z",
+ "generated_at": "2026-12-10T22:05:24Z",
  "evaluator": "anthropic/claude-haiku-5-5",
  "dimensions": [
   "accuracy",
@@ -4785,23 +4785,79 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 19.8,
-   "overall": 4.55,
-   "rated": 20,
+   "overall": 4.356,
+   "rated": 78,
    "failed": 0,
    "categories": {
+    "AI": {
+     "avg": 4.2,
+     "n": 1
+    },
+    "Creative": {
+     "avg": 4.2,
+     "n": 1
+    },
+    "Education": {
+     "avg": 3.7,
+     "n": 2
+    },
+    "HR": {
+     "avg": 4.2,
+     "n": 2
+    },
+    "Health": {
+     "avg": 3.8,
+     "n": 1
+    },
+    "LLM": {
+     "avg": 4.3,
+     "n": 2
+    },
+    "Linux": {
+     "avg": 4.0,
+     "n": 1
+    },
     "Metadata extraction": {
      "avg": 4.55,
      "n": 20
+    },
+    "Philosophy": {
+     "avg": 4.2,
+     "n": 1
+    },
+    "Polski": {
+     "avg": 4.133,
+     "n": 3
+    },
+    "Programming": {
+     "avg": 4.391,
+     "n": 22
+    },
+    "RAG": {
+     "avg": 3.3,
+     "n": 2
+    },
+    "Reasoning": {
+     "avg": 4.6,
+     "n": 1
+    },
+    "Structured output": {
+     "avg": 4.527,
+     "n": 11
+    },
+    "Telco": {
+     "avg": 4.25,
+     "n": 8
     }
    },
    "dimensions": {
-    "accuracy": 4.75,
-    "completeness": 4.7,
-    "clarity": 5.0,
-    "domain_expertise": 4.0,
-    "helpfulness": 4.3
+    "accuracy": 4.423,
+    "completeness": 4.359,
+    "clarity": 4.679,
+    "domain_expertise": 4.103,
+    "helpfulness": 4.218
    },
-   "tokens_per_second": 78.9
+   "tokens_per_second": 76.0
   },
   {
    "name": "laguna-xs-2.1:latest",
