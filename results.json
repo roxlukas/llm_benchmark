@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T19:53:08Z",
+ "generated_at": "2026-12-10T20:03:59Z",
  "evaluator": "anthropic/claude-haiku-5-5",
  "dimensions": [
   "accuracy",
@@ -10621,8 +10621,8 @@
    "size_estimated": false,
    "installed": false,
    "min_memory_gb": 33.5,
-   "overall": 4.217,
-   "rated": 127,
+   "overall": 4.256,
+   "rated": 147,
    "failed": 2,
    "categories": {
     "AI": {
@@ -10669,6 +10669,10 @@
      "avg": 3.0,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 4.5,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 5.0,
      "n": 1
@@ -10707,13 +10711,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.992,
-    "completeness": 4.559,
-    "clarity": 4.291,
-    "domain_expertise": 4.142,
-    "helpfulness": 4.102
+    "accuracy": 4.082,
+    "completeness": 4.565,
+    "clarity": 4.361,
+    "domain_expertise": 4.136,
+    "helpfulness": 4.136
    },
-   "tokens_per_second": 94.4
+   "tokens_per_second": 95.2
   },
   {
    "name": "smollm:latest",
