@@ -3,7 +3,8 @@
 For each model it reports how many responses are:
   strict  - the whole reply parses with json.loads and is an object,
   fenced  - parses only after stripping a ```json fence / <think> block (the prompt forbids fences),
-  keys    - strict or fenced AND has exactly the top-level keys the prompt's structure names.
+  embedded- prose (often leaked reasoning) before a JSON object that ends the reply,
+  keys    - any of the above AND has exactly the top-level keys the prompt's structure names.
 
 The expected keys are read from the "Struktura odpowiedzi:" block of the prompt (example object or
 JSON Schema "properties"). Complements the LLM judge, which can be lenient about format.
@@ -69,6 +70,15 @@ def classify(response):
             return 'fenced', obj
     except json.JSONDecodeError:
         pass
+    # Prose (often leaked reasoning) followed by a JSON object that runs to the end of the reply
+    decoder = json.JSONDecoder()
+    for m in re.finditer(r'\{', text):
+        try:
+            obj, end = decoder.raw_decode(text, m.start())
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict) and not text[end:].strip(' \t\r\n`'):
+            return 'embedded', obj
     return 'invalid', None
 
 
@@ -111,10 +121,10 @@ def main():
                 detail += f'; missing {sorted(want - set(obj))}, extra {sorted(set(obj) - want)}'
             print(f"  {r['model']}  prompt {r['prompt_id']}: {detail}")
 
-    print(f'\n{"model":40s} {"n":>3s} {"strict":>7s} {"fenced":>7s} {"invalid":>7s} {"keys ok":>8s}')
-    for model, s in sorted(stats.items(), key=lambda kv: (-kv[1]['keys'] / kv[1]['n'], kv[0])):
+    print(f'\n{"model":40s} {"n":>3s} {"strict":>7s} {"fenced":>7s} {"embedded":>8s} {"invalid":>7s} {"keys ok":>8s}')
+    for model, s in sorted(stats.items(), key=lambda kv: (-kv[1]['keys'] / kv[1]['n'], -kv[1]['strict'] / kv[1]['n'], kv[0])):
         pct = lambda k: f"{100 * s[k] / s['n']:6.0f}%"
-        print(f"{model:40s} {s['n']:3d} {pct('strict')} {pct('fenced')} {pct('invalid')} {pct('keys'):>8s}")
+        print(f"{model:40s} {s['n']:3d} {pct('strict')} {pct('fenced')} {pct('embedded'):>8s} {pct('invalid')} {pct('keys'):>8s}")
 
 
 if __name__ == '__main__':

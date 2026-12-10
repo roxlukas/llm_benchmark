@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T00:11:20Z",
+ "generated_at": "2026-12-10T19:53:08Z",
  "evaluator": "anthropic/claude-haiku-5-5",
  "dimensions": [
   "accuracy",
@@ -54,6 +54,10 @@
    "prompts": 1
   },
   {
+   "name": "Metadata extraction",
+   "prompts": 20
+  },
+  {
    "name": "Philosophy",
    "prompts": 1
   },
@@ -101,9 +105,9 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 3.4,
-   "overall": 2.699,
-   "rated": 81,
-   "failed": 7,
+   "overall": 2.618,
+   "rated": 99,
+   "failed": 9,
    "categories": {
     "AI": {
      "avg": 3.6,
@@ -141,6 +145,10 @@
      "avg": 3.4,
      "n": 2
     },
+    "Metadata extraction": {
+     "avg": 2.256,
+     "n": 18
+    },
     "Philosophy": {
      "avg": 3.8,
      "n": 1
@@ -175,13 +183,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.63,
-    "completeness": 2.765,
-    "clarity": 3.296,
-    "domain_expertise": 2.519,
-    "helpfulness": 2.296
+    "accuracy": 2.515,
+    "completeness": 2.657,
+    "clarity": 3.141,
+    "domain_expertise": 2.545,
+    "helpfulness": 2.242
    },
-   "tokens_per_second": 214.5
+   "tokens_per_second": 210.5
   },
   {
    "name": "command-r7b:latest",
@@ -193,8 +201,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 6.6,
-   "overall": 3.102,
-   "rated": 88,
+   "overall": 3.12,
+   "rated": 108,
    "failed": 0,
    "categories": {
     "AI": {
@@ -241,6 +249,10 @@
      "avg": 1.6,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 3.2,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.4,
      "n": 1
@@ -275,13 +287,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.943,
-    "completeness": 3.159,
-    "clarity": 3.898,
-    "domain_expertise": 2.716,
-    "helpfulness": 2.795
+    "accuracy": 2.907,
+    "completeness": 3.167,
+    "clarity": 3.954,
+    "domain_expertise": 2.787,
+    "helpfulness": 2.787
    },
-   "tokens_per_second": 59.7
+   "tokens_per_second": 116.4
   },
   {
    "name": "deepseek-r1:32b",
@@ -697,8 +709,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 6.3,
-   "overall": 3.064,
-   "rated": 88,
+   "overall": 2.944,
+   "rated": 108,
    "failed": 0,
    "categories": {
     "AI": {
@@ -745,6 +757,10 @@
      "avg": 1.0,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.42,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.4,
      "n": 1
@@ -779,13 +795,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.909,
-    "completeness": 3.136,
-    "clarity": 3.807,
-    "domain_expertise": 2.682,
-    "helpfulness": 2.784
+    "accuracy": 2.759,
+    "completeness": 2.981,
+    "clarity": 3.648,
+    "domain_expertise": 2.676,
+    "helpfulness": 2.657
    },
-   "tokens_per_second": 137.1
+   "tokens_per_second": 135.6
   },
   {
    "name": "flint:latest",
@@ -897,8 +913,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 3.1,
-   "overall": 2.67,
-   "rated": 88,
+   "overall": 2.613,
+   "rated": 108,
    "failed": 0,
    "categories": {
     "AI": {
@@ -945,6 +961,10 @@
      "avg": 2.0,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.36,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.2,
      "n": 1
@@ -979,13 +999,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.443,
-    "completeness": 2.625,
-    "clarity": 3.602,
-    "domain_expertise": 2.352,
-    "helpfulness": 2.33
+    "accuracy": 2.352,
+    "completeness": 2.546,
+    "clarity": 3.472,
+    "domain_expertise": 2.426,
+    "helpfulness": 2.269
    },
-   "tokens_per_second": 241.0
+   "tokens_per_second": 237.3
   },
   {
    "name": "gemma2:9b",
@@ -1401,8 +1421,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 18.9,
-   "overall": 3.805,
-   "rated": 88,
+   "overall": 3.713,
+   "rated": 108,
    "failed": 0,
    "categories": {
     "AI": {
@@ -1449,6 +1469,10 @@
      "avg": 1.8,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 3.31,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.0,
      "n": 1
@@ -1483,13 +1507,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.739,
-    "completeness": 3.818,
-    "clarity": 4.466,
-    "domain_expertise": 3.375,
-    "helpfulness": 3.625
+    "accuracy": 3.574,
+    "completeness": 3.667,
+    "clarity": 4.389,
+    "domain_expertise": 3.426,
+    "helpfulness": 3.509
    },
-   "tokens_per_second": 31.8
+   "tokens_per_second": 38.9
   },
   {
    "name": "gemma3:4b",
@@ -1601,8 +1625,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 4.8,
-   "overall": 3.423,
-   "rated": 88,
+   "overall": 3.28,
+   "rated": 108,
    "failed": 0,
    "categories": {
     "AI": {
@@ -1649,6 +1673,10 @@
      "avg": 1.8,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.65,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.2,
      "n": 1
@@ -1683,13 +1711,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.273,
-    "completeness": 3.443,
-    "clarity": 4.205,
-    "domain_expertise": 3.023,
-    "helpfulness": 3.17
+    "accuracy": 3.056,
+    "completeness": 3.259,
+    "clarity": 4.046,
+    "domain_expertise": 3.046,
+    "helpfulness": 2.991
    },
-   "tokens_per_second": 126.6
+   "tokens_per_second": 157.2
   },
   {
    "name": "gemma3n:e2b",
@@ -1701,8 +1729,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 7.1,
-   "overall": 3.303,
-   "rated": 87,
+   "overall": 3.097,
+   "rated": 107,
    "failed": 1,
    "categories": {
     "AI": {
@@ -1749,6 +1777,10 @@
      "avg": 2.0,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.2,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 3.6,
      "n": 1
@@ -1783,13 +1815,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.08,
-    "completeness": 3.356,
-    "clarity": 4.069,
-    "domain_expertise": 2.885,
-    "helpfulness": 3.126
+    "accuracy": 2.85,
+    "completeness": 3.121,
+    "clarity": 3.804,
+    "domain_expertise": 2.822,
+    "helpfulness": 2.888
    },
-   "tokens_per_second": 58.1
+   "tokens_per_second": 127.2
   },
   {
    "name": "gemma3n:latest",
@@ -1801,8 +1833,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 9.0,
-   "overall": 3.427,
-   "rated": 88,
+   "overall": 3.246,
+   "rated": 108,
    "failed": 0,
    "categories": {
     "AI": {
@@ -1849,6 +1881,10 @@
      "avg": 1.8,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.45,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.4,
      "n": 1
@@ -1883,13 +1919,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.273,
-    "completeness": 3.534,
-    "clarity": 4.125,
-    "domain_expertise": 3.023,
-    "helpfulness": 3.182
+    "accuracy": 3.037,
+    "completeness": 3.287,
+    "clarity": 3.935,
+    "domain_expertise": 3.0,
+    "helpfulness": 2.972
    },
-   "tokens_per_second": 85.1
+   "tokens_per_second": 100.3
   },
   {
    "name": "gemma4:12b",
@@ -1901,8 +1937,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 9.1,
-   "overall": 3.88,
-   "rated": 108,
+   "overall": 3.939,
+   "rated": 128,
    "failed": 0,
    "categories": {
     "AI": {
@@ -1949,6 +1985,10 @@
      "avg": 1.8,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 4.26,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 2.8,
      "n": 1
@@ -1987,13 +2027,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.75,
-    "completeness": 3.889,
-    "clarity": 4.528,
-    "domain_expertise": 3.528,
-    "helpfulness": 3.704
+    "accuracy": 3.82,
+    "completeness": 3.953,
+    "clarity": 4.602,
+    "domain_expertise": 3.586,
+    "helpfulness": 3.734
    },
-   "tokens_per_second": 66.5
+   "tokens_per_second": 67.1
   },
   {
    "name": "gemma4:26b",
@@ -2005,8 +2045,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 19.5,
-   "overall": 3.949,
-   "rated": 129,
+   "overall": 4.027,
+   "rated": 149,
    "failed": 0,
    "categories": {
     "AI": {
@@ -2053,6 +2093,10 @@
      "avg": 2.2,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 4.53,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.4,
      "n": 1
@@ -2091,13 +2135,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.806,
-    "completeness": 4.023,
-    "clarity": 4.473,
-    "domain_expertise": 3.659,
-    "helpfulness": 3.798
+    "accuracy": 3.94,
+    "completeness": 4.081,
+    "clarity": 4.544,
+    "domain_expertise": 3.718,
+    "helpfulness": 3.866
    },
-   "tokens_per_second": 115.9
+   "tokens_per_second": 117.2
   },
   {
    "name": "gemma4:31b",
@@ -2109,8 +2153,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 21.4,
-   "overall": 4.085,
-   "rated": 129,
+   "overall": 4.157,
+   "rated": 149,
    "failed": 0,
    "categories": {
     "AI": {
@@ -2157,6 +2201,10 @@
      "avg": 4.2,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 4.62,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.6,
      "n": 1
@@ -2195,13 +2243,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 4.047,
-    "completeness": 4.054,
-    "clarity": 4.589,
-    "domain_expertise": 3.752,
-    "helpfulness": 3.984
+    "accuracy": 4.154,
+    "completeness": 4.121,
+    "clarity": 4.644,
+    "domain_expertise": 3.812,
+    "helpfulness": 4.054
    },
-   "tokens_per_second": 29.8
+   "tokens_per_second": 27.8
   },
   {
    "name": "gemma4:e2b",
@@ -2213,8 +2261,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 8.7,
-   "overall": 3.506,
-   "rated": 108,
+   "overall": 3.611,
+   "rated": 128,
    "failed": 0,
    "categories": {
     "AI": {
@@ -2261,6 +2309,10 @@
      "avg": 2.0,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 4.18,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.4,
      "n": 1
@@ -2299,13 +2351,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.287,
-    "completeness": 3.463,
-    "clarity": 4.287,
-    "domain_expertise": 3.222,
-    "helpfulness": 3.287
+    "accuracy": 3.414,
+    "completeness": 3.57,
+    "clarity": 4.383,
+    "domain_expertise": 3.32,
+    "helpfulness": 3.383
    },
-   "tokens_per_second": 165.7
+   "tokens_per_second": 172.4
   },
   {
    "name": "gemma4:e4b",
@@ -2317,8 +2369,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 11.1,
-   "overall": 3.626,
-   "rated": 108,
+   "overall": 3.714,
+   "rated": 128,
    "failed": 0,
    "categories": {
     "AI": {
@@ -2365,6 +2417,10 @@
      "avg": 2.0,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 4.19,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.2,
      "n": 1
@@ -2403,13 +2459,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.463,
-    "completeness": 3.704,
-    "clarity": 4.231,
-    "domain_expertise": 3.296,
-    "helpfulness": 3.444
+    "accuracy": 3.578,
+    "completeness": 3.781,
+    "clarity": 4.305,
+    "domain_expertise": 3.391,
+    "helpfulness": 3.523
    },
-   "tokens_per_second": 126.6
+   "tokens_per_second": 121.2
   },
   {
    "name": "gemma:latest",
@@ -2497,8 +2553,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 20.5,
-   "overall": 3.828,
-   "rated": 87,
+   "overall": 3.852,
+   "rated": 107,
    "failed": 1,
    "categories": {
     "AI": {
@@ -2545,6 +2601,10 @@
      "avg": 1.6,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 3.96,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.4,
      "n": 1
@@ -2579,13 +2639,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.77,
-    "completeness": 3.816,
-    "clarity": 4.425,
-    "domain_expertise": 3.448,
-    "helpfulness": 3.678
+    "accuracy": 3.794,
+    "completeness": 3.832,
+    "clarity": 4.477,
+    "domain_expertise": 3.495,
+    "helpfulness": 3.664
    },
-   "tokens_per_second": 88.0
+   "tokens_per_second": 90.8
   },
   {
    "name": "gpt-oss:20b",
@@ -2597,8 +2657,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 15.3,
-   "overall": 3.826,
-   "rated": 129,
+   "overall": 3.871,
+   "rated": 149,
    "failed": 0,
    "categories": {
     "AI": {
@@ -2645,6 +2705,10 @@
      "avg": 1.4,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 4.16,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.4,
      "n": 1
@@ -2683,13 +2747,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.527,
-    "completeness": 4.078,
-    "clarity": 4.395,
-    "domain_expertise": 3.481,
-    "helpfulness": 3.667
+    "accuracy": 3.591,
+    "completeness": 4.101,
+    "clarity": 4.456,
+    "domain_expertise": 3.523,
+    "helpfulness": 3.698
    },
-   "tokens_per_second": 138.9
+   "tokens_per_second": 138.8
   },
   {
    "name": "granite4.2:3b",
@@ -2701,8 +2765,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 3.7,
-   "overall": 2.765,
-   "rated": 108,
+   "overall": 2.683,
+   "rated": 128,
    "failed": 0,
    "categories": {
     "AI": {
@@ -2749,6 +2813,10 @@
      "avg": 1.4,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.24,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 3.4,
      "n": 1
@@ -2787,13 +2855,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.917,
-    "completeness": 3.102,
-    "clarity": 2.306,
-    "domain_expertise": 2.907,
-    "helpfulness": 2.593
+    "accuracy": 2.766,
+    "completeness": 2.953,
+    "clarity": 2.266,
+    "domain_expertise": 2.93,
+    "helpfulness": 2.5
    },
-   "tokens_per_second": 154.9
+   "tokens_per_second": 155.7
   },
   {
    "name": "granite4.2:8b",
@@ -2805,8 +2873,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 6.8,
-   "overall": 3.105,
-   "rated": 88,
+   "overall": 2.95,
+   "rated": 108,
    "failed": 0,
    "categories": {
     "AI": {
@@ -2853,6 +2921,10 @@
      "avg": 1.4,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.27,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.0,
      "n": 1
@@ -2887,13 +2959,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.477,
-    "completeness": 3.432,
-    "clarity": 2.398,
-    "domain_expertise": 3.409,
-    "helpfulness": 2.807
+    "accuracy": 3.213,
+    "completeness": 3.157,
+    "clarity": 2.324,
+    "domain_expertise": 3.417,
+    "helpfulness": 2.639
    },
-   "tokens_per_second": 64.7
+   "tokens_per_second": 66.0
   },
   {
    "name": "granite4:micro",
@@ -3096,6 +3168,34 @@
    "tokens_per_second": 72.1
   },
   {
+   "name": "hf.co/QuaduxIT/Qwen3.8-27B-Whitehat-GGUF:Q4_K_M",
+   "family": "qwen35",
+   "params_b": 27.3,
+   "quantization": "Q4_K_M",
+   "context_length": 262144,
+   "size_bytes": 17738333989,
+   "size_estimated": false,
+   "installed": true,
+   "min_memory_gb": 19.2,
+   "overall": 2.421,
+   "rated": 19,
+   "failed": 0,
+   "categories": {
+    "Metadata extraction": {
+     "avg": 2.421,
+     "n": 19
+    }
+   },
+   "dimensions": {
+    "accuracy": 2.105,
+    "completeness": 2.316,
+    "clarity": 2.105,
+    "domain_expertise": 3.474,
+    "helpfulness": 2.105
+   },
+   "tokens_per_second": 41.6
+  },
+  {
    "name": "hf.co/lmstudio-community/Qwen3-4B-Instruct-2507-GGUF:Q6_K",
    "family": "qwen3",
    "params_b": 4.02,
@@ -3105,8 +3205,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 4.8,
-   "overall": 3.515,
-   "rated": 85,
+   "overall": 3.566,
+   "rated": 105,
    "failed": 3,
    "categories": {
     "AI": {
@@ -3153,6 +3253,10 @@
      "avg": 1.4,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 3.78,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.4,
      "n": 1
@@ -3187,13 +3291,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.306,
-    "completeness": 3.6,
-    "clarity": 4.282,
-    "domain_expertise": 3.141,
-    "helpfulness": 3.259
+    "accuracy": 3.324,
+    "completeness": 3.629,
+    "clarity": 4.352,
+    "domain_expertise": 3.229,
+    "helpfulness": 3.305
    },
-   "tokens_per_second": 83.6
+   "tokens_per_second": 139.8
   },
   {
    "name": "hf.co/lmstudio-community/Qwen3-4B-Thinking-2507-GGUF:Q6_K",
@@ -3205,8 +3309,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 4.8,
-   "overall": 3.184,
-   "rated": 87,
+   "overall": 3.006,
+   "rated": 107,
    "failed": 1,
    "categories": {
     "AI": {
@@ -3253,6 +3357,10 @@
      "avg": 1.4,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.23,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.2,
      "n": 1
@@ -3287,13 +3395,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.264,
-    "completeness": 3.425,
-    "clarity": 2.966,
-    "domain_expertise": 3.276,
-    "helpfulness": 2.989
+    "accuracy": 3.009,
+    "completeness": 3.159,
+    "clarity": 2.776,
+    "domain_expertise": 3.299,
+    "helpfulness": 2.785
    },
-   "tokens_per_second": 78.0
+   "tokens_per_second": 90.5
   },
   {
    "name": "hf.co/mradermacher/Llama-PLLuM-8B-instruct-2512-GGUF:Q6_K",
@@ -3305,8 +3413,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 8.1,
-   "overall": 2.459,
-   "rated": 105,
+   "overall": 2.594,
+   "rated": 125,
    "failed": 4,
    "categories": {
     "AI": {
@@ -3349,6 +3457,10 @@
      "avg": 1.8,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 3.3,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 2.2,
      "n": 1
@@ -3387,13 +3499,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.352,
-    "completeness": 2.295,
-    "clarity": 3.619,
-    "domain_expertise": 2.067,
-    "helpfulness": 1.962
+    "accuracy": 2.464,
+    "completeness": 2.408,
+    "clarity": 3.72,
+    "domain_expertise": 2.272,
+    "helpfulness": 2.104
    },
-   "tokens_per_second": 103.7
+   "tokens_per_second": 103.5
   },
   {
    "name": "hf.co/mradermacher/PLLuM-12B-instruct-2512-GGUF:Q6_K",
@@ -3405,8 +3517,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 11.6,
-   "overall": 2.967,
-   "rated": 128,
+   "overall": 3.031,
+   "rated": 148,
    "failed": 1,
    "categories": {
     "AI": {
@@ -3453,6 +3565,10 @@
      "avg": 1.6,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 3.44,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 3.8,
      "n": 1
@@ -3491,13 +3607,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.93,
-    "completeness": 2.969,
-    "clarity": 3.68,
-    "domain_expertise": 2.68,
-    "helpfulness": 2.578
+    "accuracy": 2.953,
+    "completeness": 3.027,
+    "clarity": 3.764,
+    "domain_expertise": 2.764,
+    "helpfulness": 2.649
    },
-   "tokens_per_second": 73.3
+   "tokens_per_second": 72.9
   },
   {
    "name": "hf.co/speakleash/Bielik-1.5B-v3.0-Instruct-GGUF:Q8_0",
@@ -3613,8 +3729,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 8.2,
-   "overall": 3.066,
-   "rated": 109,
+   "overall": 3.056,
+   "rated": 129,
    "failed": 0,
    "categories": {
     "AI": {
@@ -3661,6 +3777,10 @@
      "avg": 2.0,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 3.0,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 3.4,
      "n": 1
@@ -3699,13 +3819,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.89,
-    "completeness": 2.991,
-    "clarity": 3.972,
-    "domain_expertise": 2.752,
-    "helpfulness": 2.716
+    "accuracy": 2.837,
+    "completeness": 2.961,
+    "clarity": 3.915,
+    "domain_expertise": 2.845,
+    "helpfulness": 2.713
    },
-   "tokens_per_second": 89.1
+   "tokens_per_second": 88.7
   },
   {
    "name": "hf.co/speakleash/Bielik-11B-v2.6-Instruct-GGUF:Q5_K_M",
@@ -3717,8 +3837,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 9.4,
-   "overall": 3.126,
-   "rated": 129,
+   "overall": 3.066,
+   "rated": 149,
    "failed": 0,
    "categories": {
     "AI": {
@@ -3765,6 +3885,10 @@
      "avg": 1.6,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.68,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.0,
      "n": 1
@@ -3803,13 +3927,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.969,
-    "completeness": 3.194,
-    "clarity": 3.907,
-    "domain_expertise": 2.798,
-    "helpfulness": 2.752
+    "accuracy": 2.852,
+    "completeness": 3.074,
+    "clarity": 3.846,
+    "domain_expertise": 2.866,
+    "helpfulness": 2.685
    },
-   "tokens_per_second": 79.9
+   "tokens_per_second": 79.4
   },
   {
    "name": "hf.co/speakleash/Bielik-11B-v3.0-Instruct-GGUF:Q6_K",
@@ -3925,8 +4049,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 10.7,
-   "overall": 3.211,
-   "rated": 125,
+   "overall": 3.356,
+   "rated": 145,
    "failed": 4,
    "categories": {
     "AI": {
@@ -3973,6 +4097,10 @@
      "avg": 1.6,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 4.26,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.4,
      "n": 1
@@ -4011,11 +4139,11 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.104,
-    "completeness": 3.216,
-    "clarity": 4.152,
-    "domain_expertise": 2.8,
-    "helpfulness": 2.8
+    "accuracy": 3.262,
+    "completeness": 3.366,
+    "clarity": 4.241,
+    "domain_expertise": 2.959,
+    "helpfulness": 2.966
    },
    "tokens_per_second": 70.8
   },
@@ -4133,8 +4261,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 7.5,
-   "overall": 2.916,
-   "rated": 86,
+   "overall": 2.836,
+   "rated": 106,
    "failed": 2,
    "categories": {
     "AI": {
@@ -4181,6 +4309,10 @@
      "avg": 1.8,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.49,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 3.6,
      "n": 1
@@ -4215,13 +4347,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.826,
-    "completeness": 3.116,
-    "clarity": 3.163,
-    "domain_expertise": 2.826,
-    "helpfulness": 2.64
+    "accuracy": 2.67,
+    "completeness": 2.943,
+    "clarity": 3.132,
+    "domain_expertise": 2.849,
+    "helpfulness": 2.575
    },
-   "tokens_per_second": 110.7
+   "tokens_per_second": 110.1
   },
   {
    "name": "huggingface.co/NikolayKozloff/PLLuM-12B-instruct-Q5_K_M-GGUF:latest",
@@ -4644,6 +4776,34 @@
    "tokens_per_second": 3.3
   },
   {
+   "name": "inkling-2-mini:latest",
+   "family": "inkling2_loop",
+   "params_b": 26.1,
+   "quantization": "IQ4_NL",
+   "context_length": 1048576,
+   "size_bytes": 18269758305,
+   "size_estimated": false,
+   "installed": true,
+   "min_memory_gb": 19.8,
+   "overall": 4.55,
+   "rated": 20,
+   "failed": 0,
+   "categories": {
+    "Metadata extraction": {
+     "avg": 4.55,
+     "n": 20
+    }
+   },
+   "dimensions": {
+    "accuracy": 4.75,
+    "completeness": 4.7,
+    "clarity": 5.0,
+    "domain_expertise": 4.0,
+    "helpfulness": 4.3
+   },
+   "tokens_per_second": 78.9
+  },
+  {
    "name": "laguna-xs-2.1:latest",
    "family": "laguna",
    "params_b": 33.4,
@@ -4757,8 +4917,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 2.2,
-   "overall": 1.993,
-   "rated": 88,
+   "overall": 1.959,
+   "rated": 108,
    "failed": 0,
    "categories": {
     "AI": {
@@ -4805,6 +4965,10 @@
      "avg": 1.4,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 1.81,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 2.6,
      "n": 1
@@ -4839,13 +5003,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 1.943,
-    "completeness": 2.102,
-    "clarity": 2.205,
-    "domain_expertise": 1.864,
-    "helpfulness": 1.841
+    "accuracy": 1.861,
+    "completeness": 2.028,
+    "clarity": 2.315,
+    "domain_expertise": 1.824,
+    "helpfulness": 1.759
    },
-   "tokens_per_second": 508.1
+   "tokens_per_second": 510.8
   },
   {
    "name": "lfm2:24b",
@@ -4857,8 +5021,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 15.9,
-   "overall": 3.102,
-   "rated": 88,
+   "overall": 3.146,
+   "rated": 108,
    "failed": 0,
    "categories": {
     "AI": {
@@ -4905,6 +5069,10 @@
      "avg": 1.8,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 3.34,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.4,
      "n": 1
@@ -4939,13 +5107,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.818,
-    "completeness": 3.068,
-    "clarity": 4.125,
-    "domain_expertise": 2.739,
-    "helpfulness": 2.761
+    "accuracy": 2.843,
+    "completeness": 3.102,
+    "clarity": 4.194,
+    "domain_expertise": 2.806,
+    "helpfulness": 2.787
    },
-   "tokens_per_second": 75.0
+   "tokens_per_second": 75.2
   },
   {
    "name": "lfm3-audio:latest",
@@ -4957,8 +5125,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 3.2,
-   "overall": 2.992,
-   "rated": 74,
+   "overall": 2.947,
+   "rated": 94,
    "failed": 27,
    "categories": {
     "AI": {
@@ -5005,6 +5173,10 @@
      "avg": 1.8,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.78,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 2.4,
      "n": 1
@@ -5039,13 +5211,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.946,
-    "completeness": 2.878,
-    "clarity": 3.905,
-    "domain_expertise": 2.676,
-    "helpfulness": 2.554
+    "accuracy": 2.83,
+    "completeness": 2.798,
+    "clarity": 3.915,
+    "domain_expertise": 2.681,
+    "helpfulness": 2.511
    },
-   "tokens_per_second": 283.8
+   "tokens_per_second": 285.6
   },
   {
    "name": "lfm3-omni:latest",
@@ -5057,9 +5229,9 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 3.5,
-   "overall": 2.707,
-   "rated": 95,
-   "failed": 14,
+   "overall": 2.812,
+   "rated": 114,
+   "failed": 15,
    "categories": {
     "AI": {
      "avg": 3.8,
@@ -5101,6 +5273,10 @@
      "avg": 2.2,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 3.337,
+     "n": 19
+    },
     "Philosophy": {
      "avg": 3.0,
      "n": 1
@@ -5139,13 +5315,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.4,
-    "completeness": 2.821,
-    "clarity": 3.663,
-    "domain_expertise": 2.253,
-    "helpfulness": 2.389
+    "accuracy": 2.526,
+    "completeness": 2.86,
+    "clarity": 3.763,
+    "domain_expertise": 2.421,
+    "helpfulness": 2.482
    },
-   "tokens_per_second": 324.7
+   "tokens_per_second": 326.8
   },
   {
    "name": "lfm3-vl:latest",
@@ -5157,8 +5333,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 3.0,
-   "overall": 3.13,
-   "rated": 88,
+   "overall": 3.204,
+   "rated": 108,
    "failed": 1,
    "categories": {
     "AI": {
@@ -5205,6 +5381,10 @@
      "avg": 3.2,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 3.53,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 3.4,
      "n": 1
@@ -5239,13 +5419,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.898,
-    "completeness": 3.284,
-    "clarity": 3.864,
-    "domain_expertise": 2.682,
-    "helpfulness": 2.92
+    "accuracy": 2.972,
+    "completeness": 3.324,
+    "clarity": 3.935,
+    "domain_expertise": 2.796,
+    "helpfulness": 2.991
    },
-   "tokens_per_second": 259.3
+   "tokens_per_second": 260.1
   },
   {
    "name": "llama3.1:8b",
@@ -5257,8 +5437,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 6.4,
-   "overall": 3.116,
-   "rated": 88,
+   "overall": 3.146,
+   "rated": 108,
    "failed": 0,
    "categories": {
     "AI": {
@@ -5305,6 +5485,10 @@
      "avg": 1.8,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 3.28,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.2,
      "n": 1
@@ -5340,12 +5524,12 @@
    },
    "dimensions": {
     "accuracy": 3.0,
-    "completeness": 3.057,
-    "clarity": 3.92,
-    "domain_expertise": 2.75,
-    "helpfulness": 2.852
+    "completeness": 3.046,
+    "clarity": 3.981,
+    "domain_expertise": 2.833,
+    "helpfulness": 2.87
    },
-   "tokens_per_second": 128.6
+   "tokens_per_second": 123.0
   },
   {
    "name": "llama3.2:latest",
@@ -5357,8 +5541,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 3.5,
-   "overall": 2.339,
-   "rated": 108,
+   "overall": 2.358,
+   "rated": 128,
    "failed": 0,
    "categories": {
     "AI": {
@@ -5405,6 +5589,10 @@
      "avg": 1.4,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.46,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.0,
      "n": 1
@@ -5443,13 +5631,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.176,
-    "completeness": 2.352,
-    "clarity": 3.13,
-    "domain_expertise": 2.037,
+    "accuracy": 2.172,
+    "completeness": 2.328,
+    "clarity": 3.172,
+    "domain_expertise": 2.117,
     "helpfulness": 2.0
    },
-   "tokens_per_second": 232.8
+   "tokens_per_second": 230.4
   },
   {
    "name": "llama3.3:latest",
@@ -5657,8 +5845,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 10.6,
-   "overall": 3.714,
-   "rated": 88,
+   "overall": 3.544,
+   "rated": 108,
    "failed": 0,
    "categories": {
     "AI": {
@@ -5705,6 +5893,10 @@
      "avg": 1.6,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.8,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.2,
      "n": 1
@@ -5739,13 +5931,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.455,
-    "completeness": 3.864,
-    "clarity": 4.443,
-    "domain_expertise": 3.318,
-    "helpfulness": 3.489
+    "accuracy": 3.213,
+    "completeness": 3.611,
+    "clarity": 4.259,
+    "domain_expertise": 3.37,
+    "helpfulness": 3.287
    },
-   "tokens_per_second": 76.3
+   "tokens_per_second": 76.1
   },
   {
    "name": "ministral-3:3b",
@@ -5757,8 +5949,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 4.5,
-   "overall": 3.068,
-   "rated": 88,
+   "overall": 2.967,
+   "rated": 108,
    "failed": 0,
    "categories": {
     "AI": {
@@ -5805,6 +5997,10 @@
      "avg": 1.6,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.52,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.2,
      "n": 1
@@ -5839,13 +6035,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.614,
-    "completeness": 3.136,
-    "clarity": 4.17,
-    "domain_expertise": 2.693,
-    "helpfulness": 2.727
+    "accuracy": 2.491,
+    "completeness": 2.963,
+    "clarity": 3.991,
+    "domain_expertise": 2.778,
+    "helpfulness": 2.611
    },
-   "tokens_per_second": 191.9
+   "tokens_per_second": 192.6
   },
   {
    "name": "ministral-3:8b",
@@ -5857,8 +6053,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 7.5,
-   "overall": 3.541,
-   "rated": 88,
+   "overall": 3.415,
+   "rated": 108,
    "failed": 0,
    "categories": {
     "AI": {
@@ -5905,6 +6101,10 @@
      "avg": 2.2,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.86,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 3.8,
      "n": 1
@@ -5939,13 +6139,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.318,
-    "completeness": 3.557,
-    "clarity": 4.284,
-    "domain_expertise": 3.261,
-    "helpfulness": 3.284
+    "accuracy": 3.102,
+    "completeness": 3.343,
+    "clarity": 4.167,
+    "domain_expertise": 3.324,
+    "helpfulness": 3.139
    },
-   "tokens_per_second": 113.6
+   "tokens_per_second": 112.5
   },
   {
    "name": "mistral-nemo:latest",
@@ -6149,8 +6349,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 5.9,
-   "overall": 2.973,
-   "rated": 88,
+   "overall": 2.941,
+   "rated": 108,
    "failed": 0,
    "categories": {
     "AI": {
@@ -6197,6 +6397,10 @@
      "avg": 1.6,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.8,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.4,
      "n": 1
@@ -6231,13 +6435,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.886,
-    "completeness": 2.875,
-    "clarity": 3.818,
-    "domain_expertise": 2.716,
-    "helpfulness": 2.568
+    "accuracy": 2.796,
+    "completeness": 2.824,
+    "clarity": 3.806,
+    "domain_expertise": 2.759,
+    "helpfulness": 2.509
    },
-   "tokens_per_second": 151.5
+   "tokens_per_second": 148.6
   },
   {
    "name": "mistral:latest",
@@ -6249,8 +6453,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 5.9,
-   "overall": 2.982,
-   "rated": 88,
+   "overall": 2.959,
+   "rated": 108,
    "failed": 0,
    "categories": {
     "AI": {
@@ -6297,6 +6501,10 @@
      "avg": 2.2,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.86,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.4,
      "n": 1
@@ -6331,13 +6539,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.864,
-    "completeness": 2.909,
-    "clarity": 3.83,
-    "domain_expertise": 2.693,
-    "helpfulness": 2.614
+    "accuracy": 2.796,
+    "completeness": 2.87,
+    "clarity": 3.815,
+    "domain_expertise": 2.731,
+    "helpfulness": 2.583
    },
-   "tokens_per_second": 141.3
+   "tokens_per_second": 136.9
   },
   {
    "name": "mistral_telco:latest",
@@ -6349,8 +6557,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 6.6,
-   "overall": 2.811,
-   "rated": 88,
+   "overall": 2.869,
+   "rated": 108,
    "failed": 0,
    "categories": {
     "AI": {
@@ -6397,6 +6605,10 @@
      "avg": 1.6,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 3.12,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 1.6,
      "n": 1
@@ -6431,13 +6643,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.943,
-    "completeness": 2.455,
-    "clarity": 3.784,
-    "domain_expertise": 2.568,
-    "helpfulness": 2.295
+    "accuracy": 2.898,
+    "completeness": 2.519,
+    "clarity": 3.88,
+    "domain_expertise": 2.685,
+    "helpfulness": 2.361
    },
-   "tokens_per_second": 138.6
+   "tokens_per_second": 136.2
   },
   {
    "name": "muse-glimmer:30b-q4_K_M-dflash",
@@ -6449,8 +6661,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 21.3,
-   "overall": 4.2,
-   "rated": 129,
+   "overall": 4.231,
+   "rated": 149,
    "failed": 0,
    "categories": {
     "AI": {
@@ -6497,6 +6709,10 @@
      "avg": 4.2,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 4.43,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.6,
      "n": 1
@@ -6535,13 +6751,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 4.202,
-    "completeness": 4.256,
-    "clarity": 4.574,
-    "domain_expertise": 3.953,
-    "helpfulness": 4.016
+    "accuracy": 4.228,
+    "completeness": 4.295,
+    "clarity": 4.624,
+    "domain_expertise": 3.96,
+    "helpfulness": 4.054
    },
-   "tokens_per_second": 31.9
+   "tokens_per_second": 33.2
   },
   {
    "name": "nemotron-3-nano:30b",
@@ -6653,8 +6869,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 26.9,
-   "overall": 3.881,
-   "rated": 108,
+   "overall": 3.866,
+   "rated": 128,
    "failed": 0,
    "categories": {
     "AI": {
@@ -6701,6 +6917,10 @@
      "avg": 2.0,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 3.78,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.6,
      "n": 1
@@ -6739,13 +6959,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.713,
-    "completeness": 3.972,
-    "clarity": 4.389,
-    "domain_expertise": 3.657,
-    "helpfulness": 3.685
+    "accuracy": 3.719,
+    "completeness": 3.922,
+    "clarity": 4.406,
+    "domain_expertise": 3.641,
+    "helpfulness": 3.648
    },
-   "tokens_per_second": 108.3
+   "tokens_per_second": 110.2
   },
   {
    "name": "nemotron-cascade-2:latest",
@@ -7137,8 +7357,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 3.8,
-   "overall": 2.336,
-   "rated": 87,
+   "overall": 2.299,
+   "rated": 105,
    "failed": 1,
    "categories": {
     "AI": {
@@ -7185,6 +7405,10 @@
      "avg": 1.0,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.122,
+     "n": 18
+    },
     "Philosophy": {
      "avg": 4.2,
      "n": 1
@@ -7219,13 +7443,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.172,
-    "completeness": 2.425,
-    "clarity": 2.92,
-    "domain_expertise": 2.149,
-    "helpfulness": 2.011
+    "accuracy": 2.124,
+    "completeness": 2.39,
+    "clarity": 2.829,
+    "domain_expertise": 2.162,
+    "helpfulness": 1.981
    },
-   "tokens_per_second": 201.3
+   "tokens_per_second": 169.0
   },
   {
    "name": "phi3:medium",
@@ -7329,8 +7553,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 4.7,
-   "overall": 2.072,
-   "rated": 105,
+   "overall": 2.086,
+   "rated": 125,
    "failed": 3,
    "categories": {
     "AI": {
@@ -7377,6 +7601,10 @@
      "avg": 1.6,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.16,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 2.6,
      "n": 1
@@ -7415,13 +7643,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.038,
-    "completeness": 2.219,
-    "clarity": 1.924,
-    "domain_expertise": 2.219,
-    "helpfulness": 1.962
+    "accuracy": 2.032,
+    "completeness": 2.216,
+    "clarity": 1.944,
+    "domain_expertise": 2.28,
+    "helpfulness": 1.96
    },
-   "tokens_per_second": 158.7
+   "tokens_per_second": 158.4
   },
   {
    "name": "phi4-reasoning:latest",
@@ -7433,8 +7661,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 12.6,
-   "overall": 3.618,
-   "rated": 88,
+   "overall": 3.356,
+   "rated": 108,
    "failed": 0,
    "categories": {
     "AI": {
@@ -7481,6 +7709,10 @@
      "avg": 1.8,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.2,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.4,
      "n": 1
@@ -7515,13 +7747,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.932,
-    "completeness": 3.705,
-    "clarity": 3.398,
-    "domain_expertise": 3.511,
-    "helpfulness": 3.545
+    "accuracy": 3.565,
+    "completeness": 3.389,
+    "clarity": 3.093,
+    "domain_expertise": 3.481,
+    "helpfulness": 3.25
    },
-   "tokens_per_second": 61.2
+   "tokens_per_second": 61.4
   },
   {
    "name": "phi4-reasoning:plus",
@@ -7633,8 +7865,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 10.6,
-   "overall": 3.555,
-   "rated": 88,
+   "overall": 3.404,
+   "rated": 108,
    "failed": 0,
    "categories": {
     "AI": {
@@ -7681,6 +7913,10 @@
      "avg": 1.6,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.74,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.4,
      "n": 1
@@ -7715,13 +7951,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.557,
-    "completeness": 3.409,
-    "clarity": 4.284,
-    "domain_expertise": 3.239,
-    "helpfulness": 3.295
+    "accuracy": 3.278,
+    "completeness": 3.222,
+    "clarity": 4.139,
+    "domain_expertise": 3.259,
+    "helpfulness": 3.13
    },
-   "tokens_per_second": 76.4
+   "tokens_per_second": 76.7
   },
   {
    "name": "qwen/qwen3.8-flash",
@@ -7837,9 +8073,9 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 2.5,
-   "overall": 1.7,
-   "rated": 76,
-   "failed": 13,
+   "overall": 1.737,
+   "rated": 83,
+   "failed": 25,
    "categories": {
     "AI": {
      "avg": 2.8,
@@ -7885,6 +8121,10 @@
      "avg": 1.0,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.143,
+     "n": 7
+    },
     "Philosophy": {
      "avg": 1.2,
      "n": 1
@@ -7919,13 +8159,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 1.553,
-    "completeness": 1.684,
-    "clarity": 2.026,
-    "domain_expertise": 1.671,
+    "accuracy": 1.578,
+    "completeness": 1.723,
+    "clarity": 2.12,
+    "domain_expertise": 1.699,
     "helpfulness": 1.566
    },
-   "tokens_per_second": 216.0
+   "tokens_per_second": 300.2
   },
   {
    "name": "qwen2.5-coder:14b",
@@ -8133,8 +8373,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 3.4,
-   "overall": 2.775,
-   "rated": 87,
+   "overall": 2.832,
+   "rated": 107,
    "failed": 1,
    "categories": {
     "AI": {
@@ -8181,6 +8421,10 @@
      "avg": 1.0,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 3.08,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 3.0,
      "n": 1
@@ -8215,13 +8459,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.563,
-    "completeness": 2.759,
-    "clarity": 3.747,
-    "domain_expertise": 2.437,
-    "helpfulness": 2.379
+    "accuracy": 2.617,
+    "completeness": 2.785,
+    "clarity": 3.785,
+    "domain_expertise": 2.57,
+    "helpfulness": 2.411
    },
-   "tokens_per_second": 215.9
+   "tokens_per_second": 206.6
   },
   {
    "name": "qwen2.5-coder:7b",
@@ -8233,8 +8477,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 6.2,
-   "overall": 3.255,
-   "rated": 88,
+   "overall": 3.281,
+   "rated": 108,
    "failed": 0,
    "categories": {
     "AI": {
@@ -8281,6 +8525,10 @@
      "avg": 2.0,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 3.4,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.0,
      "n": 1
@@ -8315,13 +8563,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.102,
-    "completeness": 3.17,
-    "clarity": 4.136,
-    "domain_expertise": 2.909,
-    "helpfulness": 2.977
+    "accuracy": 3.093,
+    "completeness": 3.204,
+    "clarity": 4.148,
+    "domain_expertise": 2.991,
+    "helpfulness": 2.991
    },
-   "tokens_per_second": 137.8
+   "tokens_per_second": 131.3
   },
   {
    "name": "qwen2.5:1.5b",
@@ -8813,8 +9061,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 7.6,
-   "overall": 3.491,
-   "rated": 86,
+   "overall": 3.628,
+   "rated": 106,
    "failed": 2,
    "categories": {
     "AI": {
@@ -8861,6 +9109,10 @@
      "avg": 1.6,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 4.22,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.2,
      "n": 1
@@ -8895,13 +9147,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.267,
-    "completeness": 3.651,
-    "clarity": 4.128,
-    "domain_expertise": 3.116,
-    "helpfulness": 3.291
+    "accuracy": 3.443,
+    "completeness": 3.745,
+    "clarity": 4.264,
+    "domain_expertise": 3.283,
+    "helpfulness": 3.406
    },
-   "tokens_per_second": 11.2
+   "tokens_per_second": 79.2
   },
   {
    "name": "qwen3.5:27b",
@@ -9117,8 +9369,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 4.9,
-   "overall": 3.183,
-   "rated": 107,
+   "overall": 3.317,
+   "rated": 127,
    "failed": 1,
    "categories": {
     "AI": {
@@ -9161,6 +9413,10 @@
      "avg": 2.8,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 4.03,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.2,
      "n": 1
@@ -9199,13 +9455,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.0,
-    "completeness": 3.411,
-    "clarity": 3.57,
-    "domain_expertise": 2.944,
-    "helpfulness": 2.991
+    "accuracy": 3.15,
+    "completeness": 3.496,
+    "clarity": 3.756,
+    "domain_expertise": 3.079,
+    "helpfulness": 3.102
    },
-   "tokens_per_second": 125.4
+   "tokens_per_second": 125.8
   },
   {
    "name": "qwen3.5:9b",
@@ -9217,8 +9473,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 8.1,
-   "overall": 3.533,
-   "rated": 87,
+   "overall": 3.647,
+   "rated": 107,
    "failed": 1,
    "categories": {
     "AI": {
@@ -9265,6 +9521,10 @@
      "avg": 1.4,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 4.14,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.4,
      "n": 1
@@ -9299,13 +9559,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.368,
-    "completeness": 3.69,
-    "clarity": 4.08,
-    "domain_expertise": 3.195,
-    "helpfulness": 3.368
+    "accuracy": 3.505,
+    "completeness": 3.757,
+    "clarity": 4.234,
+    "domain_expertise": 3.318,
+    "helpfulness": 3.449
    },
-   "tokens_per_second": 90.4
+   "tokens_per_second": 92.8
   },
   {
    "name": "qwen3.6:27b",
@@ -9315,7 +9575,7 @@
    "context_length": 262144,
    "size_bytes": 17420432739,
    "size_estimated": false,
-   "installed": true,
+   "installed": false,
    "min_memory_gb": 18.9,
    "overall": 4.094,
    "rated": 108,
@@ -9419,7 +9679,7 @@
    "context_length": 262144,
    "size_bytes": 23938333577,
    "size_estimated": false,
-   "installed": true,
+   "installed": false,
    "min_memory_gb": 25.4,
    "overall": 4.061,
    "rated": 108,
@@ -9629,8 +9889,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 19.2,
-   "overall": 4.133,
-   "rated": 129,
+   "overall": 4.162,
+   "rated": 149,
    "failed": 0,
    "categories": {
     "AI": {
@@ -9677,6 +9937,10 @@
      "avg": 4.4,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 4.35,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.8,
      "n": 1
@@ -9715,13 +9979,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.814,
-    "completeness": 4.38,
-    "clarity": 4.636,
-    "domain_expertise": 3.814,
-    "helpfulness": 4.023
+    "accuracy": 3.893,
+    "completeness": 4.369,
+    "clarity": 4.658,
+    "domain_expertise": 3.859,
+    "helpfulness": 4.034
    },
-   "tokens_per_second": 58.3
+   "tokens_per_second": 61.7
   },
   {
    "name": "qwen3:1.7b",
@@ -9733,8 +9997,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 2.9,
-   "overall": 2.652,
-   "rated": 103,
+   "overall": 2.728,
+   "rated": 123,
    "failed": 5,
    "categories": {
     "AI": {
@@ -9781,6 +10045,10 @@
      "avg": 1.4,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 3.12,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 3.8,
      "n": 1
@@ -9819,13 +10087,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.262,
-    "completeness": 2.845,
-    "clarity": 3.456,
-    "domain_expertise": 2.252,
-    "helpfulness": 2.427
+    "accuracy": 2.35,
+    "completeness": 2.902,
+    "clarity": 3.545,
+    "domain_expertise": 2.358,
+    "helpfulness": 2.472
    },
-   "tokens_per_second": 259.6
+   "tokens_per_second": 267.4
   },
   {
    "name": "qwen3:14b",
@@ -9837,8 +10105,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 10.8,
-   "overall": 3.772,
-   "rated": 107,
+   "overall": 3.844,
+   "rated": 127,
    "failed": 1,
    "categories": {
     "AI": {
@@ -9885,6 +10153,10 @@
      "avg": 1.6,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 4.23,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.2,
      "n": 1
@@ -9923,13 +10195,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.682,
-    "completeness": 3.888,
-    "clarity": 4.187,
-    "domain_expertise": 3.43,
-    "helpfulness": 3.673
+    "accuracy": 3.756,
+    "completeness": 3.945,
+    "clarity": 4.307,
+    "domain_expertise": 3.496,
+    "helpfulness": 3.717
    },
-   "tokens_per_second": 66.9
+   "tokens_per_second": 68.7
   },
   {
    "name": "qwen3:30b",
@@ -10141,8 +10413,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 4.1,
-   "overall": 3.453,
-   "rated": 87,
+   "overall": 3.495,
+   "rated": 107,
    "failed": 1,
    "categories": {
     "AI": {
@@ -10189,6 +10461,10 @@
      "avg": 1.8,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 3.68,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 3.8,
      "n": 1
@@ -10223,13 +10499,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.264,
-    "completeness": 3.644,
-    "clarity": 3.943,
-    "domain_expertise": 3.069,
-    "helpfulness": 3.345
+    "accuracy": 3.308,
+    "completeness": 3.654,
+    "clarity": 4.028,
+    "domain_expertise": 3.131,
+    "helpfulness": 3.355
    },
-   "tokens_per_second": 85.2
+   "tokens_per_second": 152.7
   },
   {
    "name": "qwen3:8b",
@@ -10241,8 +10517,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 6.7,
-   "overall": 3.598,
-   "rated": 88,
+   "overall": 3.681,
+   "rated": 108,
    "failed": 0,
    "categories": {
     "AI": {
@@ -10289,6 +10565,10 @@
      "avg": 1.4,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 4.05,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 3.8,
      "n": 1
@@ -10323,13 +10603,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.534,
-    "completeness": 3.659,
-    "clarity": 4.034,
-    "domain_expertise": 3.295,
-    "helpfulness": 3.477
+    "accuracy": 3.583,
+    "completeness": 3.731,
+    "clarity": 4.176,
+    "domain_expertise": 3.38,
+    "helpfulness": 3.546
    },
-   "tokens_per_second": 55.8
+   "tokens_per_second": 109.0
   },
   {
    "name": "qwen4-35b-a3b-ud-iq4_xs",
@@ -10445,9 +10725,9 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 2.5,
-   "overall": 1.7,
-   "rated": 74,
-   "failed": 15,
+   "overall": 1.625,
+   "rated": 88,
+   "failed": 21,
    "categories": {
     "AI": {
      "avg": 3.4,
@@ -10493,6 +10773,10 @@
      "avg": 1.0,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 1.229,
+     "n": 14
+    },
     "Philosophy": {
      "avg": 2.4,
      "n": 1
@@ -10527,13 +10811,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 1.595,
-    "completeness": 1.446,
-    "clarity": 2.486,
-    "domain_expertise": 1.527,
-    "helpfulness": 1.446
+    "accuracy": 1.511,
+    "completeness": 1.375,
+    "clarity": 2.364,
+    "domain_expertise": 1.5,
+    "helpfulness": 1.375
    },
-   "tokens_per_second": 168.1
+   "tokens_per_second": 327.9
   },
   {
    "name": "speakleash/bielik-11b-v2.3-instruct:Q4_K_M",
@@ -10649,8 +10933,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 10.7,
-   "overall": 2.923,
-   "rated": 107,
+   "overall": 3.079,
+   "rated": 127,
    "failed": 2,
    "categories": {
     "AI": {
@@ -10697,6 +10981,10 @@
      "avg": 1.8,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 3.91,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 3.8,
      "n": 1
@@ -10735,13 +11023,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 2.794,
-    "completeness": 2.869,
-    "clarity": 3.785,
-    "domain_expertise": 2.71,
-    "helpfulness": 2.458
+    "accuracy": 2.913,
+    "completeness": 3.039,
+    "clarity": 3.945,
+    "domain_expertise": 2.858,
+    "helpfulness": 2.638
    },
-   "tokens_per_second": 70.4
+   "tokens_per_second": 71.2
   },
   {
    "name": "speakleash/bielik-11b-v3.1-instruct:Q6_K",
@@ -10857,8 +11145,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 6.6,
-   "overall": 2.122,
-   "rated": 103,
+   "overall": 2.2,
+   "rated": 123,
    "failed": 6,
    "categories": {
     "AI": {
@@ -10905,6 +11193,10 @@
      "avg": 1.8,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 2.6,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 2.6,
      "n": 1
@@ -10943,13 +11235,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 1.981,
-    "completeness": 2.087,
-    "clarity": 2.903,
-    "domain_expertise": 1.874,
-    "helpfulness": 1.777
+    "accuracy": 2.0,
+    "completeness": 2.138,
+    "clarity": 3.016,
+    "domain_expertise": 2.0,
+    "helpfulness": 1.854
    },
-   "tokens_per_second": 112.5
+   "tokens_per_second": 109.9
   },
   {
    "name": "tinyllama:latest",
@@ -10961,8 +11253,8 @@
    "size_estimated": false,
    "installed": true,
    "min_memory_gb": 2.1,
-   "overall": 1.311,
-   "rated": 88,
+   "overall": 1.274,
+   "rated": 108,
    "failed": 0,
    "categories": {
     "AI": {
@@ -11009,6 +11301,10 @@
      "avg": 1.0,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 1.11,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 1.6,
      "n": 1
@@ -11043,13 +11339,13 @@
     }
    },
    "dimensions": {
-    "accuracy": 1.17,
-    "completeness": 1.261,
-    "clarity": 1.83,
-    "domain_expertise": 1.17,
-    "helpfulness": 1.125
+    "accuracy": 1.139,
+    "completeness": 1.213,
+    "clarity": 1.769,
+    "domain_expertise": 1.148,
+    "helpfulness": 1.102
    },
-   "tokens_per_second": 446.4
+   "tokens_per_second": 458.6
   },
   {
    "name": "z-ai/glm-5.3-flash",
