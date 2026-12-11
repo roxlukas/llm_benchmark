@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T07:43:15Z",
+ "generated_at": "2026-12-11T09:39:32Z",
  "evaluator": "anthropic/claude-haiku-5-5",
  "dimensions": [
   "accuracy",
@@ -9650,15 +9650,15 @@
   {
    "name": "qwen3.6:27b",
    "family": "qwen35",
-   "params_b": 27.8,
+   "params_b": 27.3,
    "quantization": "Q4_K_M",
    "context_length": 262144,
-   "size_bytes": 17420432739,
+   "size_bytes": 17769076933,
    "size_estimated": false,
-   "installed": false,
-   "min_memory_gb": 18.9,
-   "overall": 4.094,
-   "rated": 108,
+   "installed": true,
+   "min_memory_gb": 19.3,
+   "overall": 4.105,
+   "rated": 149,
    "failed": 0,
    "categories": {
     "AI": {
@@ -9678,8 +9678,8 @@
      "n": 1
     },
     "Education": {
-     "avg": 4.0,
-     "n": 2
+     "avg": 4.133,
+     "n": 3
     },
     "Factography": {
      "avg": 1.8,
@@ -9705,13 +9705,17 @@
      "avg": 4.6,
      "n": 1
     },
+    "Metadata extraction": {
+     "avg": 4.53,
+     "n": 20
+    },
     "Philosophy": {
      "avg": 4.4,
      "n": 1
     },
     "Polski": {
-     "avg": 4.0,
-     "n": 3
+     "avg": 3.757,
+     "n": 23
     },
     "Programming": {
      "avg": 3.703,
@@ -9743,23 +9747,23 @@
     }
    },
    "dimensions": {
-    "accuracy": 3.907,
-    "completeness": 4.231,
-    "clarity": 4.574,
-    "domain_expertise": 3.75,
-    "helpfulness": 4.009
+    "accuracy": 3.94,
+    "completeness": 4.262,
+    "clarity": 4.624,
+    "domain_expertise": 3.725,
+    "helpfulness": 3.973
    },
-   "tokens_per_second": 21.7
+   "tokens_per_second": 21.8
   },
   {
    "name": "qwen3.6:35b",
    "family": "qwen35moe",
-   "params_b": 35.5,
+   "params_b": 36.0,
    "quantization": "Q4_K_M",
    "context_length": 262144,
    "size_bytes": 22621314381,
    "size_estimated": false,
-   "installed": true,
+   "installed": false,
    "min_memory_gb": 24.1,
    "overall": 4.074,
    "rated": 149,
