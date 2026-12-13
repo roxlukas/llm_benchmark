@@ -5,6 +5,7 @@ import time
 from datetime import datetime
 import argparse
 import os
+import tempfile
 from typing import Dict, List, Any, Tuple
 from db_env import add_db_args
 
@@ -389,10 +390,16 @@ class LLMBenchmark:
                 result['timestamp']
             )
             
-        self.cursor.execute(query, values)
-        self.conn.commit()
-        
-        return self.cursor.lastrowid
+        # Prepared statement: parameters travel separately from the SQL text.
+        # mysql-connector 26.x strips '#'/'--' comments client-side and can
+        # mis-parse a response containing \' followed by '#', truncating the query.
+        cursor = self.conn.cursor(prepared=True)
+        try:
+            cursor.execute(query, values)
+            self.conn.commit()
+            return cursor.lastrowid
+        finally:
+            cursor.close()
         
     def run_benchmark(self, models: List[str] = None, prompt_limit: int = None, force_regenerate: bool = False, specific_prompt_id: int = None) -> None:
         """
@@ -439,8 +446,18 @@ class LLMBenchmark:
                         print(f"   - Prompt {prompt['id']} not saved (transient error: {result.get('error')}), will be retried on the next run")
                         time.sleep(30)
                         continue
-                    result_id = self.save_result(result)
-                    
+                    try:
+                        result_id = self.save_result(result)
+                    except mysql.connector.Error as db_err:
+                        # Don't let one unsavable answer stop the whole run; keep the
+                        # raw result for diagnosis. Not stored, so a rerun retries it.
+                        self.conn.rollback()
+                        dump_path = os.path.join(tempfile.gettempdir(), f"llm_benchmark_failed_save_{prompt['id']}_{int(time.time())}.json")
+                        with open(dump_path, 'w', encoding='utf-8', errors='backslashreplace') as f:
+                            json.dump(result, f, ensure_ascii=True, default=str)
+                        print(f"   - Prompt {prompt['id']} not saved (DB error: {db_err}); raw result in {dump_path}")
+                        continue
+
                     if result.get('success'):
                         duration = result.get('total_duration', 0)
                         eval_count = result.get('eval_count', 0)

@@ -370,7 +370,8 @@ Provide your evaluation in the following JSON format:
     def save_evaluation(self, connection, benchmark_result_id, evaluation_data):
         """Save evaluation results to database"""
         try:
-            cursor = connection.cursor()
+            # Prepared: mysql-connector 26.x can truncate queries whose text holds \' then '#'
+            cursor = connection.cursor(prepared=True)
             insert_query = """
                 INSERT INTO evaluation_results (
                     benchmark_result_id, accuracy_score, accuracy_justification,
