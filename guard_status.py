@@ -52,6 +52,9 @@ class GuardStatus:
         self.client = client
         self.host, self.port = host, port
         self.started_at = time.time()
+        self.prompt_texts = {}
+        self.commands = []        # 'pause' / 'start' from the page's button, read by the guard loop
+        self.manual_pause = False
         self.state = 'starting'
         self.last_activity = None
         self.last_activity_reason = None
@@ -97,6 +100,12 @@ class GuardStatus:
                     self.first_id = cur.fetchone()[0]
                 cur.execute("SELECT COUNT(*) FROM prompts")
                 total_prompts = cur.fetchone()[0]
+                if len(self.prompt_texts) != total_prompts:
+                    # first 100 characters of each prompt, shown under the banner
+                    cur.execute("SELECT id, LEFT(prompt_text, 100) FROM prompts")
+                    texts = {i: ' '.join((t or '').split()) for i, t in cur.fetchall()}
+                    with self.lock:
+                        self.prompt_texts = texts
                 cur.execute("SELECT model, COUNT(DISTINCT prompt_id) FROM benchmark_results GROUP BY model")
                 have = dict(cur.fetchall())
                 complete = sum(1 for m in self.models if have.get(m, 0) >= total_prompts)
@@ -150,7 +159,8 @@ class GuardStatus:
                 'resume_in_s': max(0, self.idle - quiet) if quiet is not None and self.state == 'waiting' else None,
                 'client': self.client, 'last_activity': self.last_activity,
                 'last_activity_reason': self.last_activity_reason, 'foreign_models': self.foreign_models,
-                'pauses': self.pauses, 'model': model, 'prompt': prompt,
+                'pauses': self.pauses, 'model': model, 'prompt': prompt, 'manual_pause': self.manual_pause,
+                'prompt_text': self.prompt_texts.get(prompt),
                 'model_index': self.models.index(model) + 1 if model in self.models else None,
                 'gpu': self.gpu, 'gpu_history': list(self.gpu_history), 'db': self.db,
                 'events': list(self.events),
@@ -177,6 +187,19 @@ class GuardStatus:
                 self.send_header('Content-Length', str(len(body)))
                 self.end_headers()
                 self.wfile.write(body)
+
+            def do_POST(self):
+                # /control?action=pause|start -- the start/pause button on the page
+                path, _, query = self.path.partition('?')
+                action = dict(kv.partition('=')[::2] for kv in query.split('&') if kv).get('action')
+                if path != '/control' or action not in ('pause', 'start'):
+                    self.send_error(400)
+                    return
+                with status.lock:
+                    status.commands.append(action)
+                    status.manual_pause = action == 'pause'
+                self.send_response(204)
+                self.end_headers()
 
             def log_message(self, *a):  # keep the guard log clean
                 pass

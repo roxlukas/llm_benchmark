@@ -53,9 +53,17 @@
   .banner .dot { width: 12px; height: 12px; border-radius: 50%; background: currentColor; flex: none; }
   .banner .title { font-weight: 650; font-size: 17px; }
   .banner .sub { font-size: 14px; opacity: .9; }
+  .banner .prompt { margin-top: 4px; font-style: italic; }
+  .banner .prompt:empty { display: none; }
   .s-running { background: var(--ok-bg); color: var(--ok); }
   .s-waiting { background: var(--wait-bg); color: var(--wait); }
-  .s-finished, .s-starting { background: var(--idle-bg); color: var(--idle); }
+  .banner .grow { flex: 1; min-width: 0; }
+  .ctl { flex: none; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; font-weight: 600;
+         border-radius: 8px; padding: 7px 16px; cursor: pointer; }
+  .ctl:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+  .ctl:disabled { opacity: .5; cursor: default; }
+  .ctl[hidden] { display: none; }
+  .s-finished, .s-starting, .s-paused { background: var(--idle-bg); color: var(--idle); }
   .s-offline { background: var(--bad-bg); color: var(--bad); }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
@@ -107,7 +115,8 @@
 
   <div class="banner s-starting" id="banner">
     <div class="dot"></div>
-    <div><div class="title" id="state-title">Łączenie z nadzorcą…</div><div class="sub" id="state-sub"></div></div>
+    <div class="grow"><div class="title" id="state-title">Łączenie z nadzorcą…</div><div class="sub" id="state-sub"></div><div class="sub prompt" id="state-prompt"></div></div>
+    <button class="ctl" id="ctl" type="button" hidden></button>
   </div>
 
   <div class="grid">
@@ -141,6 +150,7 @@
     <section class="card">
       <h2>Firmaris</h2>
       <table>
+        <tr><td>Stan</td><td id="f-state">—</td></tr>
         <tr><td>Host</td><td id="f-client">—</td></tr>
         <tr><td>Ostatni kontakt</td><td id="f-last">—</td></tr>
         <tr><td>Powód</td><td id="f-reason">—</td></tr>
@@ -176,6 +186,24 @@ function ago(t, now) { return t ? `${fmtTime(t)} (${fmtDur(now - t)} temu)` : 'b
 let lastOk = null;
 let lastData = null;
 
+// "nieaktywny od mm:ss" ticks every second between the 5 s polls
+function clock(s) {
+  s = Math.max(0, Math.floor(s));
+  const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+  const pad = n => String(n).padStart(2, '0');
+  return h ? `${h}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
+}
+function renderFirmarisState() {
+  const d = lastData;
+  if (!d) return;
+  const active = d.state === 'waiting' || (d.foreign_models && d.foreign_models.length);
+  if (active) { $('f-state').textContent = 'aktywny'; return; }
+  const since = d.last_activity || d.started_at;
+  const now = d.now + (Date.now() - lastOk) / 1000;
+  $('f-state').textContent = since ? `nieaktywny od ${clock(now - since)}` : 'nieaktywny';
+}
+setInterval(renderFirmarisState, 1000);
+
 function themeApply(theme) {
   if (theme === 'light' || theme === 'dark') {
     document.documentElement.setAttribute('data-theme', theme);
@@ -203,6 +231,7 @@ function render(d) {
     waiting: ['Czeka na Firmaris', d.resume_in_s != null
       ? (d.resume_in_s > 0 ? `wznowienie po ciszy za ${fmtDur(d.resume_in_s)}` : 'cisza wystarczy — czeka aż Ollama zwolni modele Firmaris')
       : 'czeka na pierwszą ciszę'],
+    paused: ['Wstrzymany ręcznie', 'wznowi się dopiero po kliknięciu Start'],
     finished: ['Zakończony', 'wszystkie modele z listy przeszły benchmark'],
     starting: ['Uruchamianie', ''],
   };
@@ -210,6 +239,16 @@ function render(d) {
   banner.className = 'banner s-' + (titles[d.state] ? d.state : 'starting');
   $('state-title').textContent = title;
   $('state-sub').textContent = sub;
+  const ctl = $('ctl');
+  ctl.hidden = !['running', 'waiting', 'paused'].includes(d.state);
+  ctl.dataset.action = d.state === 'running' ? 'pause' : 'start';
+  ctl.textContent = d.state === 'running' ? '❚❚ Pauza' : '▶ Start';
+  ctl.title = d.state === 'waiting' ? 'Uruchom od razu, bez czekania na ciszę' : '';
+  ctl.disabled = false;
+  // shortened prompt and model, for running and paused states
+  const pt = d.prompt_text;
+  $('state-prompt').textContent = ['running', 'waiting', 'paused'].includes(d.state) && pt && d.model
+    ? `„${pt.length >= 100 ? pt.replace(/\s+\S*$/, '') + '…' : pt}” na ${d.model}` : '';
 
   $('b-model').textContent = d.model ? `${d.model} (${d.model_index ?? '?'}/${db.models_total ?? '?'})` : '—';
   $('b-prompt').textContent = d.prompt ?? '—';
@@ -236,10 +275,12 @@ function render(d) {
     $('g-clock').textContent = g.clock != null ? `${g.clock} MHz` : '—';
   }
 
-  $('f-client').textContent = d.client;
-  $('f-last').textContent = ago(d.last_activity, d.now);
-  $('f-reason').textContent = d.last_activity_reason || '—';
-  $('f-models').textContent = d.foreign_models && d.foreign_models.length ? d.foreign_models.join(', ') : 'brak';
+  const fActive = d.state === 'waiting' || (d.foreign_models && d.foreign_models.length);
+  $('f-client').textContent = fActive ? d.client : '—';
+  $('f-last').textContent = fActive ? ago(d.last_activity, d.now) : '—';
+  $('f-reason').textContent = fActive ? (d.last_activity_reason || '—') : '—';
+  $('f-models').textContent = fActive ? (d.foreign_models || []).join(', ') || 'brak' : '—';
+  renderFirmarisState();
 
   drawChart(d.gpu_history || [], g.power_limit || 350, d.now);
 
@@ -285,6 +326,16 @@ async function tick() {
     $('updated').textContent = 'Błąd: ' + e.message;
   }
 }
+$('ctl').addEventListener('click', async e => {
+  const b = e.currentTarget, action = b.dataset.action;
+  if (action === 'pause' && !confirm('Wstrzymać benchmark? Bieżący prompt zostanie przerwany i powtórzony po wznowieniu.')) return;
+  b.disabled = true;
+  try {
+    const r = await fetch('control?action=' + action, { method: 'POST' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+  } catch (err) { alert('Nie udało się: ' + err.message); }
+  setTimeout(tick, 2500);
+});
 tick();
 setInterval(tick, 5000);
 </script>

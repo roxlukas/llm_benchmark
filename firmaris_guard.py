@@ -114,6 +114,7 @@ def main():
     counted = set(port_seen)
     prev_models = loaded_models(args.ollama) or {}
     pauses = 0
+    manual_pause = False  # paused with the page's button: don't resume on our own
     recent_bench = {}  # benchmark's own models -> last time seen as current (ignore their expires_at moves)
 
     def start():
@@ -169,6 +170,21 @@ def main():
                         reasons.append(f"{name} used")
                 prev_models = models
 
+            if STATUS:
+                with STATUS.lock:
+                    commands, STATUS.commands = STATUS.commands, []
+                for cmd in commands:
+                    if cmd == 'pause' and not manual_pause:
+                        manual_pause = True
+                        say("paused by hand from the status page")
+                        if child:
+                            stop("paused by hand")
+                    elif cmd == 'start':
+                        manual_pause = False
+                        if not child:
+                            say("started by hand from the status page")
+                            start()
+
             now = time.time()
             if models is not None:
                 status(foreign_models=[n for n in models if time.time() - recent_bench.get(n, 0) >= 60])
@@ -192,10 +208,10 @@ def main():
                 return code
 
             if not child:
-                status(state='waiting')
+                status(state='paused' if manual_pause else 'waiting')
                 foreign = [n for n in (models or {})]
                 quiet = now - last_activity
-                if quiet >= args.idle and not foreign and models is not None:
+                if not manual_pause and quiet >= args.idle and not foreign and models is not None:
                     start()
             time.sleep(args.poll)
     except KeyboardInterrupt:
