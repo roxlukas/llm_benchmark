@@ -289,7 +289,7 @@ function render(d) {
   for (const e of (d.events || []).slice(0, 30)) {
     const li = document.createElement('li');
     const t = document.createElement('time'); t.textContent = fmtTime(e.t);
-    const m = document.createElement('span'); m.textContent = e.msg.replace(/^\S+ \S+ /, '');
+    const m = document.createElement('span'); m.textContent = e.msg;
     li.append(t, m); ev.append(li);
   }
   if (!ev.children.length) ev.innerHTML = '<li>—</li>';
