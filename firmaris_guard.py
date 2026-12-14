@@ -27,10 +27,13 @@ import psutil
 import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+STATUS = None  # GuardStatus when the status page is on
 
 
 def say(msg):
     print(f"{datetime.now():%Y-%m-%d %H:%M:%S} {msg}", flush=True)
+    if STATUS:
+        STATUS.event(msg)
 
 
 def client_ports(client_ip, port):
@@ -84,7 +87,21 @@ def main():
     p.add_argument('--idle', type=int, default=240, help='quiet seconds before resuming (default 240)')
     p.add_argument('--poll', type=float, default=2.0, help='poll interval in seconds (default 2)')
     p.add_argument('--log', required=True, help='file that receives benchmark.py output (appended)')
+    p.add_argument('--status-host', default='0.0.0.0', help='status page address (default 0.0.0.0 = LAN)')
+    p.add_argument('--status-port', type=int, default=8765, help='status page port (default 8765)')
+    p.add_argument('--no-status', action='store_true', help='do not serve the status page')
     args = p.parse_args(own)
+
+    global STATUS
+    if not args.no_status:
+        from guard_status import GuardStatus
+        STATUS = GuardStatus(bench_args, args.log, args.idle, args.client, args.status_port, args.status_host)
+        STATUS.serve()
+        say(f"status page on http://{args.status_host}:{args.status_port}/")
+
+    def status(**kw):
+        if STATUS:
+            STATUS.set(**kw)
 
     child = None
     log_f = None
@@ -101,6 +118,7 @@ def main():
         child = subprocess.Popen([sys.executable, '-u', os.path.join(HERE, 'benchmark.py'), *bench_args],
                                  cwd=HERE, stdout=log_f, stderr=subprocess.STDOUT, env=env)
         say(f"benchmark started (pid {child.pid})")
+        status(state='running')
 
     def stop(reason):
         nonlocal child, log_f
@@ -111,6 +129,7 @@ def main():
         log_f.close()
         child, log_f = None, None
         say(f"benchmark stopped: {reason}")
+        status(state='waiting')
         if model:
             unload(args.ollama, model)
 
@@ -139,20 +158,29 @@ def main():
             prev_ports = ports
 
             now = time.time()
+            if models is not None:
+                status(foreign_models=[n for n in models if time.time() - recent_bench.get(n, 0) >= 60])
             if reasons:
                 last_activity = now
+                status(last_activity=now, last_activity_reason=", ".join(reasons))
                 say("Firmaris activity: " + ", ".join(reasons) + ("" if child else " (benchmark paused)"))
                 if child:
                     pauses += 1
+                    status(pauses=pauses)
                     stop("Firmaris active: " + ", ".join(reasons))
 
             if child and child.poll() is not None:
                 code = child.returncode
                 log_f.close()
                 say(f"benchmark finished with exit code {code} after {pauses} pause(s)")
+                if STATUS:
+                    status(state='finished')
+                    while True:  # keep the status page up until the guard is stopped
+                        time.sleep(60)
                 return code
 
             if not child:
+                status(state='waiting')
                 foreign = [n for n in (models or {})]
                 quiet = now - last_activity
                 if quiet >= args.idle and not foreign and models is not None:

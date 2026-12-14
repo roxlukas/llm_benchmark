@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmark LLM — status</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --text: #1d2330; --muted: #6b7385; --line: #e3e6ec;
+    --ok: #1f8a4c; --ok-bg: #e6f4ec; --wait: #a86400; --wait-bg: #fdf1dc;
+    --bad: #b3261e; --bad-bg: #fbe7e5; --idle: #4a5568; --idle-bg: #edf0f4;
+    --temp: #d9480f; --power: #3b5bdb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151b; --card: #1b1f27; --text: #e6e9ef; --muted: #8d95a7; --line: #2a303b;
+      --ok: #5fd08e; --ok-bg: #173323; --wait: #f2b05c; --wait-bg: #3a2b14;
+      --bad: #f28b82; --bad-bg: #3b1a18; --idle: #aab3c5; --idle-bg: #252a34;
+      --temp: #ff8a4c; --power: #7d9bff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+  main { max-width: 980px; margin: 0 auto; padding: 20px 16px 40px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  h1 { font-size: 20px; margin: 0; font-weight: 650; }
+  .updated { color: var(--muted); font-size: 13px; }
+  .banner { border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; display: flex; gap: 14px; align-items: center; }
+  .banner .dot { width: 12px; height: 12px; border-radius: 50%; background: currentColor; flex: none; }
+  .banner .title { font-weight: 650; font-size: 17px; }
+  .banner .sub { font-size: 14px; opacity: .9; }
+  .s-running { background: var(--ok-bg); color: var(--ok); }
+  .s-waiting { background: var(--wait-bg); color: var(--wait); }
+  .s-finished, .s-starting { background: var(--idle-bg); color: var(--idle); }
+  .s-offline { background: var(--bad-bg); color: var(--bad); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 4px 0; vertical-align: top; }
+  td:first-child { color: var(--muted); width: 45%; padding-right: 10px; }
+  td:last-child { font-variant-numeric: tabular-nums; word-break: break-word; }
+  .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 6px 0 10px; }
+  .bar > div { height: 100%; background: var(--ok); width: 0; transition: width .6s; }
+  .chart-wrap { grid-column: 1 / -1; }
+  svg { width: 100%; height: 160px; display: block; }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 3px; margin-right: 6px; vertical-align: middle; background: var(--c); }
+  .events { list-style: none; margin: 0; padding: 0; font-size: 13px; max-height: 260px; overflow: auto; }
+  .events li { padding: 5px 0; border-top: 1px solid var(--line); display: flex; gap: 10px; }
+  .events li:first-child { border-top: 0; }
+  .events time { color: var(--muted); flex: none; font-variant-numeric: tabular-nums; }
+  .hot { color: var(--bad); font-weight: 650; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Benchmark LLM — status</h1>
+    <div class="updated" id="updated">Łączenie…</div>
+  </header>
+
+  <div class="banner s-starting" id="banner">
+    <div class="dot"></div>
+    <div><div class="title" id="state-title">Łączenie z nadzorcą…</div><div class="sub" id="state-sub"></div></div>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Benchmark</h2>
+      <div class="bar"><div id="progress-bar"></div></div>
+      <table>
+        <tr><td>Bieżący model</td><td id="b-model">—</td></tr>
+        <tr><td>Prompt</td><td id="b-prompt">—</td></tr>
+        <tr><td>Modele ukończone</td><td id="b-models">—</td></tr>
+        <tr><td>Prompty pozostałe</td><td id="b-remaining">—</td></tr>
+        <tr><td>Zrobione od startu nadzorcy</td><td id="b-session">—</td></tr>
+        <tr><td>Tempo</td><td id="b-rate">—</td></tr>
+        <tr><td>ETA (czysta praca)</td><td id="b-eta">—</td></tr>
+        <tr><td>Pauzy dla Firmaris</td><td id="b-pauses">—</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>RTX 3090</h2>
+      <table>
+        <tr><td>Obciążenie</td><td id="g-util">—</td></tr>
+        <tr><td>Moc</td><td id="g-power">—</td></tr>
+        <tr><td>Temperatura</td><td id="g-temp">—</td></tr>
+        <tr><td>Wentylator</td><td id="g-fan">—</td></tr>
+        <tr><td>VRAM</td><td id="g-mem">—</td></tr>
+        <tr><td>Taktowanie</td><td id="g-clock">—</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Firmaris</h2>
+      <table>
+        <tr><td>Host</td><td id="f-client">—</td></tr>
+        <tr><td>Ostatni kontakt</td><td id="f-last">—</td></tr>
+        <tr><td>Powód</td><td id="f-reason">—</td></tr>
+        <tr><td>Modele w Ollamie</td><td id="f-models">—</td></tr>
+      </table>
+    </section>
+
+    <section class="card chart-wrap">
+      <h2>Karta — ostatnia godzina</h2>
+      <svg id="chart" viewBox="0 0 900 160" preserveAspectRatio="none" role="img" aria-label="Temperatura i moc GPU"></svg>
+      <div class="legend"><span style="--c: var(--temp)">Temperatura (0–100 °C)</span><span style="--c: var(--power)">Moc (0–limit W)</span></div>
+    </section>
+
+    <section class="card chart-wrap">
+      <h2>Ostatnie zdarzenia</h2>
+      <ul class="events" id="events"><li>—</li></ul>
+    </section>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmtTime = t => new Date(t * 1000).toLocaleTimeString('pl-PL');
+const fmtNum = n => n == null ? '—' : n.toLocaleString('pl-PL');
+function fmtDur(s) {
+  if (s == null) return '—';
+  s = Math.round(s);
+  const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+  return h ? `${h} h ${m} min` : m ? `${m} min ${sec} s` : `${sec} s`;
+}
+function ago(t, now) { return t ? `${fmtTime(t)} (${fmtDur(now - t)} temu)` : 'brak od startu nadzorcy'; }
+
+let lastOk = null;
+
+function render(d) {
+  const db = d.db || {}, g = d.gpu || {};
+  const banner = $('banner');
+  const titles = {
+    running: ['Pracuje', `model ${d.model_index ?? '?'} z ${db.models_total ?? '?'}`],
+    waiting: ['Czeka na Firmaris', d.resume_in_s != null
+      ? (d.resume_in_s > 0 ? `wznowienie po ciszy za ${fmtDur(d.resume_in_s)}` : 'cisza wystarczy — czeka aż Ollama zwolni modele Firmaris')
+      : 'czeka na pierwszą ciszę'],
+    finished: ['Zakończony', 'wszystkie modele z listy przeszły benchmark'],
+    starting: ['Uruchamianie', ''],
+  };
+  const [title, sub] = titles[d.state] || [d.state, ''];
+  banner.className = 'banner s-' + (titles[d.state] ? d.state : 'starting');
+  $('state-title').textContent = title;
+  $('state-sub').textContent = sub;
+
+  $('b-model').textContent = d.model ? `${d.model} (${d.model_index ?? '?'}/${db.models_total ?? '?'})` : '—';
+  $('b-prompt').textContent = d.prompt ?? '—';
+  $('b-models').textContent = db.models_total ? `${db.models_complete} / ${db.models_total}` : '—';
+  $('b-remaining').textContent = fmtNum(db.remaining);
+  $('b-session').textContent = db.done_session != null ? `${fmtNum(db.done_session)} (nieudanych ${fmtNum(db.failed_session)})` : '—';
+  $('b-rate').textContent = db.rate ? `${db.rate.toFixed(1)} s/prompt` : '—';
+  $('b-eta').textContent = db.eta_s ? `${fmtDur(db.eta_s)}` : '—';
+  $('b-pauses').textContent = d.pauses;
+  if (db.models_total) {
+    const total = (db.remaining || 0) + (db.done_session || 0);
+    $('progress-bar').style.width = total ? (100 * (db.done_session || 0) / total).toFixed(1) + '%' : '0';
+  }
+  if (db.error) $('b-remaining').textContent += ' (baza: ' + db.error + ')';
+
+  if (g.error) { $('g-util').textContent = 'nvidia-smi: ' + g.error; }
+  else {
+    $('g-util').textContent = g.util != null ? `${g.util} %` : '—';
+    $('g-power').textContent = g.power != null ? `${Math.round(g.power)} / ${Math.round(g.power_limit)} W` : '—';
+    $('g-temp').textContent = g.temp != null ? `${g.temp} °C` : '—';
+    $('g-temp').className = g.temp >= 83 ? 'hot' : '';
+    $('g-fan').textContent = g.fan != null ? `${g.fan} %` : '—';
+    $('g-mem').textContent = g.mem_used != null ? `${(g.mem_used / 1024).toFixed(1)} / ${(g.mem_total / 1024).toFixed(0)} GB` : '—';
+    $('g-clock').textContent = g.clock != null ? `${g.clock} MHz` : '—';
+  }
+
+  $('f-client').textContent = d.client;
+  $('f-last').textContent = ago(d.last_activity, d.now);
+  $('f-reason').textContent = d.last_activity_reason || '—';
+  $('f-models').textContent = d.foreign_models && d.foreign_models.length ? d.foreign_models.join(', ') : 'brak';
+
+  drawChart(d.gpu_history || [], g.power_limit || 350, d.now);
+
+  const ev = $('events');
+  ev.innerHTML = '';
+  for (const e of (d.events || []).slice(0, 30)) {
+    const li = document.createElement('li');
+    const t = document.createElement('time'); t.textContent = fmtTime(e.t);
+    const m = document.createElement('span'); m.textContent = e.msg.replace(/^\S+ \S+ /, '');
+    li.append(t, m); ev.append(li);
+  }
+  if (!ev.children.length) ev.innerHTML = '<li>—</li>';
+}
+
+function drawChart(hist, limit, now) {
+  const svg = $('chart'), W = 900, H = 160, span = 3600;
+  const x = t => W - (now - t) / span * W;
+  const line = (key, max) => hist.filter(p => p[key] != null)
+    .map((p, i) => `${i ? 'L' : 'M'}${x(p.t).toFixed(1)},${(H - Math.min(p[key], max) / max * (H - 8) - 4).toFixed(1)}`).join('');
+  const css = getComputedStyle(document.documentElement);
+  let grid = '';
+  for (let i = 1; i < 4; i++) grid += `<line x1="0" x2="${W}" y1="${H * i / 4}" y2="${H * i / 4}" stroke="${css.getPropertyValue('--line')}" stroke-width="1"/>`;
+  svg.innerHTML = grid +
+    `<path d="${line('power', limit)}" fill="none" stroke="${css.getPropertyValue('--power')}" stroke-width="2" vector-effect="non-scaling-stroke"/>` +
+    `<path d="${line('temp', 100)}" fill="none" stroke="${css.getPropertyValue('--temp')}" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+}
+
+async function tick() {
+  try {
+    const r = await fetch('status.json', { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    lastOk = Date.now();
+    render(d);
+    $('updated').textContent = 'Odświeżono ' + new Date().toLocaleTimeString('pl-PL');
+  } catch (e) {
+    $('banner').className = 'banner s-offline';
+    $('state-title').textContent = 'Nadzorca nie odpowiada';
+    $('state-sub').textContent = lastOk
+      ? `ostatnia odpowiedź ${new Date(lastOk).toLocaleTimeString('pl-PL')} — nadzorca lub benchmark jest wyłączony`
+      : 'nadzorca jest wyłączony albo komputer jest nieosiągalny';
+    $('updated').textContent = 'Błąd: ' + e.message;
+  }
+}
+tick();
+setInterval(tick, 5000);
+</script>
+</body>
+</html>
