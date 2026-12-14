@@ -7,8 +7,9 @@ its models is loaded any more, the benchmark is started again; benchmark.py
 skips prompts that already have results.
 
 Activity signals, polled every --poll seconds:
-  * a new TCP connection from --client to the Ollama port (Firmaris opens one
-    per request; its idle keep-alive connections stay put),
+  * a TCP connection from --client to the Ollama port that stays open for
+    --min-conn seconds (a request being served; Firmaris's health checks
+    open and close a connection within a second and are ignored),
   * a model other than the benchmark's current one being loaded, or its
     expires_at moving (Ollama pushes it forward after every request).
 
@@ -86,6 +87,8 @@ def main():
     p.add_argument('--ollama-port', type=int, default=11434)
     p.add_argument('--idle', type=int, default=240, help='quiet seconds before resuming (default 240)')
     p.add_argument('--poll', type=float, default=2.0, help='poll interval in seconds (default 2)')
+    p.add_argument('--min-conn', type=float, default=2.0,
+                   help='a connection open this long counts as a request (default 2 s; shorter = health check)')
     p.add_argument('--log', required=True, help='file that receives benchmark.py output (appended)')
     p.add_argument('--status-host', default='0.0.0.0', help='status page address (default 0.0.0.0 = LAN)')
     p.add_argument('--status-port', type=int, default=8765, help='status page port (default 8765)')
@@ -106,7 +109,9 @@ def main():
     child = None
     log_f = None
     last_activity = 0.0
-    prev_ports = client_ports(args.client, args.ollama_port)
+    # ports open at startup are idle keep-alive connections: don't count them
+    port_seen = {p: 0.0 for p in client_ports(args.client, args.ollama_port)}
+    counted = set(port_seen)
     prev_models = loaded_models(args.ollama) or {}
     pauses = 0
     recent_bench = {}  # benchmark's own models -> last time seen as current (ignore their expires_at moves)
@@ -143,9 +148,17 @@ def main():
                 recent_bench[bench_model] = time.time()
 
             reasons = []
-            new_ports = ports - prev_ports
-            if new_ports:
-                reasons.append(f"new connection(s) from {args.client}")
+            t = time.time()
+            for p_ in ports:
+                port_seen.setdefault(p_, t)
+            for p_ in list(port_seen):
+                if p_ not in ports:
+                    del port_seen[p_]
+                    counted.discard(p_)
+            long_open = [p_ for p_, t0 in port_seen.items() if p_ not in counted and t - t0 >= args.min_conn]
+            if long_open:
+                counted.update(long_open)
+                reasons.append(f"request from {args.client} ({len(long_open)} connection(s) open >= {args.min_conn:g}s)")
             if models is not None:
                 for name, exp in models.items():
                     if time.time() - recent_bench.get(name, 0) < 60:
@@ -155,7 +168,6 @@ def main():
                     elif exp != prev_models[name]:
                         reasons.append(f"{name} used")
                 prev_models = models
-            prev_ports = ports
 
             now = time.time()
             if models is not None:
