@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Benchmark LLM — status</title>
+<script>
+  // set the theme before first paint, so a saved dark theme doesn't flash white
+  (function () {
+    var t = localStorage.getItem('theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
 <style>
   :root {
     --bg: #f6f7f9; --card: #fff; --text: #1d2330; --muted: #6b7385; --line: #e3e6ec;
@@ -11,14 +18,31 @@
     --bad: #b3261e; --bad-bg: #fbe7e5; --idle: #4a5568; --idle-bg: #edf0f4;
     --temp: #d9480f; --power: #3b5bdb;
   }
+  /* auto: follow the system unless the user picked a theme */
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
       --bg: #12151b; --card: #1b1f27; --text: #e6e9ef; --muted: #8d95a7; --line: #2a303b;
       --ok: #5fd08e; --ok-bg: #173323; --wait: #f2b05c; --wait-bg: #3a2b14;
       --bad: #f28b82; --bad-bg: #3b1a18; --idle: #aab3c5; --idle-bg: #252a34;
       --temp: #ff8a4c; --power: #7d9bff;
+      color-scheme: dark;
     }
   }
+  :root[data-theme="dark"] {
+      --bg: #12151b; --card: #1b1f27; --text: #e6e9ef; --muted: #8d95a7; --line: #2a303b;
+      --ok: #5fd08e; --ok-bg: #173323; --wait: #f2b05c; --wait-bg: #3a2b14;
+      --bad: #f28b82; --bad-bg: #3b1a18; --idle: #aab3c5; --idle-bg: #252a34;
+      --temp: #ff8a4c; --power: #7d9bff;
+      color-scheme: dark;
+  }
+  .head-right { display: flex; align-items: center; gap: 14px; }
+  .theme-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
+  .theme-seg button { border: 0; background: transparent; color: var(--muted); padding: 6px 9px; cursor: pointer; display: grid; place-items: center; }
+  .theme-seg button + button { border-left: 1px solid var(--line); }
+  .theme-seg button:hover { color: var(--text); }
+  .theme-seg button[aria-pressed="true"] { background: var(--idle-bg); color: var(--text); }
+  .theme-seg button:focus-visible { outline: 2px solid var(--power); outline-offset: -2px; }
+  .theme-seg svg { width: 16px; height: 16px; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
   main { max-width: 980px; margin: 0 auto; padding: 20px 16px 40px; }
@@ -57,7 +81,28 @@
 <main>
   <header>
     <h1>Benchmark LLM — status</h1>
-    <div class="updated" id="updated">Łączenie…</div>
+    <div class="head-right">
+      <div class="updated" id="updated">Łączenie…</div>
+      <div class="theme-seg" role="group" aria-label="Motyw">
+        <button type="button" data-set-theme="light" onclick="themeApply('light')" aria-label="Motyw jasny" title="Motyw jasny" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+        </button>
+        <button type="button" data-set-theme="dark" onclick="themeApply('dark')" aria-label="Motyw ciemny" title="Motyw ciemny" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+          </svg>
+        </button>
+        <button type="button" data-set-theme="auto" onclick="themeApply('auto')" aria-label="Motyw automatyczny (ustawienie systemu)" title="Motyw automatyczny (ustawienie systemu)" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="13" rx="2"></rect>
+            <path d="M8 21h8M12 17v4"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
   </header>
 
   <div class="banner s-starting" id="banner">
@@ -129,6 +174,26 @@ function fmtDur(s) {
 function ago(t, now) { return t ? `${fmtTime(t)} (${fmtDur(now - t)} temu)` : 'brak od startu nadzorcy'; }
 
 let lastOk = null;
+let lastData = null;
+
+function themeApply(theme) {
+  if (theme === 'light' || theme === 'dark') {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  } else {
+    theme = 'auto';
+    document.documentElement.removeAttribute('data-theme');
+    localStorage.removeItem('theme');
+  }
+  document.querySelectorAll('[data-set-theme]').forEach(b =>
+    b.setAttribute('aria-pressed', String(b.dataset.setTheme === theme)));
+  if (lastData) drawChart(lastData.gpu_history || [], (lastData.gpu || {}).power_limit || 350, lastData.now);
+}
+themeApply(localStorage.getItem('theme') || 'auto');
+// in auto mode, redraw the chart when the system theme flips
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+  if (lastData) drawChart(lastData.gpu_history || [], (lastData.gpu || {}).power_limit || 350, lastData.now);
+});
 
 function render(d) {
   const db = d.db || {}, g = d.gpu || {};
@@ -208,6 +273,7 @@ async function tick() {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const d = await r.json();
     lastOk = Date.now();
+    lastData = d;
     render(d);
     $('updated').textContent = 'Odświeżono ' + new Date().toLocaleTimeString('pl-PL');
   } catch (e) {
